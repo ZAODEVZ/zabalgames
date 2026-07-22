@@ -1,4 +1,53 @@
 {
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "NotebookEdit",
+      "Task",
+      "Agent",
+      "TaskCreate",
+      "TaskList",
+      "TaskUpdate",
+      "TaskGet",
+      "TaskStop",
+      "TaskOutput",
+      "AskUserQuestion",
+      "Skill"
+    ],
+    "deny": [
+      "Bash(git push --force*main*)",
+      "Bash(git push --force-with-lease*main*)",
+      "Bash(git push origin main*)",
+      "Bash(git push main*)",
+      "Bash(git reset --hard origin/main*)",
+      "Bash(git branch -D main*)",
+      "Bash(rm -rf /Users/*)",
+      "Bash(rm -rf /Users/zaalpanthaki/Documents/*)",
+      "Bash(rm -rf /Users/zaalpanthaki/.claude/*)",
+      "Bash(rm -rf /Users/zaalpanthaki/.zao/*)",
+      "Bash(rm -rf .git*)",
+      "Bash(supabase db reset*)",
+      "Bash(supabase migrate down*)",
+      "Bash(curl*-X DELETE*)",
+      "Bash(curl*--request DELETE*)",
+      "Bash(docker system prune*--volumes*)",
+      "Bash(docker volume rm *)",
+      "Bash(npm publish*)",
+      "Bash(gh repo delete*)",
+      "Bash(gh release delete*)",
+      "Edit(.env*)",
+      "Edit(~/.zao/zao.env)",
+      "Bash(cat ~/.zao/zao.env*)",
+      "Bash(cat .env*)",
+      "Bash(grep*.env*)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
