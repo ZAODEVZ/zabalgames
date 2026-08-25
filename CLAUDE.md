@@ -20,9 +20,10 @@ No emojis. No em dashes (hyphens only). No crypto/web3/onchain jargon in public 
 specific number. Tight, factual, warm.
 
 ## Current status (live)
-Mid-season (June workshops running, July open build + August Finals ahead). The site
-has grown well past the homepage into a multi-surface Mini App - 60+ pages (41 top-level
-+ 23 recording pages + the game pages), 45 edge endpoints. Snapshot:
+Battle week (Aug 24-30), season closes Aug 31. June workshops and the July open build are
+done; the board closed 2026-08-16. The site has grown well past the homepage into a
+multi-surface Mini App - 66 top-level pages + 35 recording pages + the game pages, 45 edge
+endpoints. Snapshot:
 - Rebrand to ZABAL Gamez + zabalgamez.com is complete and deployed.
 - Mini App manifest (`.well-known/farcaster.json`) is **self-hosted and signed** for
   zabalgamez.com (accountAssociation type:auth, FID 19640). Do NOT hand-edit the
@@ -30,29 +31,34 @@ has grown well past the homepage into a multi-surface Mini App - 60+ pages (41 t
 - Homepage: validated positioning, "What you walk away with", FAQ, 3-tracks block,
   June workshop schedule (reads `data/workshop-leads.json`) with per-track filter,
   one-tap join (track-aware), top "tell Farcaster" share CTA, phase-aware season clock
-  (counts to July build, then Aug Finals - no hardcoded date).
+  (now counts to Aug 24, then battle week, then complete - no hardcoded date). The front
+  door points at the finals, not the closed board.
 - In-feed share/embed image is the arcade card `assets/embed-card-gamez.png` (3:2).
 - Activity backend is LIVE (`/api/activity` returns `configured:true`).
 - **Recordings/content system is live:** `/recordings` archive, `/recaps`, `/speakers`,
   `/spaces`, `/farcaster-batches`, plus per-recording Farcaster-verified comment threads
   (`assets/recording-comments.js` + `/api/comments`, `/api/cast-comments`) and transcripts.
-- **Submit + vote pipeline is LIVE (the season's core loop):** `/submit` -> AUTO-ACCEPTS a
-  project onto the `/submissions` board immediately (no approval queue; moderation is
-  delete-after via `/review`), then the community casts a quadratic vote at `/vote` on ALL
-  live submissions (candidates = the board + the seed builders in `data/builder-submissions.json`,
-  NOT a curated slate). One ballot per Farcaster FID, 100 credits/track, N votes cost N^2.
-  Admin = Farcaster FID allowlist in `lib/auth.mjs` (19640 zaal, 1057869 imanafrikah) +
-  optional `ADMIN_KEY` fallback. The old curated slate (`slate-admin`, `qv-slate-draft`) is
-  retired. `data/vote-candidates.json` is now just the on/off `status` switch.
-- **August Finals format is SETTLED (Zaal, 2026-08-10; supersedes loops.house + the doc 2137
-  two-phase design):** the field is every July submitter, on the season leaderboard now -
-  the week of Aug 10 is the last chance to climb it. Top 2 PEOPLE per track (finalists are
-  people, not projects) = six finalists, who all present live at the end of August; one
-  winner per track. Three mentors total, one per track, named publicly only after each
-  confirms. `/august` is the canonical page. The older on-site Finals stack (`/enter`
-  register + building-in-public, `/projects`, `/finals` prediction-market spec, `/winners`;
-  `register`, `builds`, `build-vote`, `finals-picks`, `monthly-winner`) predates this and is
-  being reconciled to it.
+- **Submit pipeline is CLOSED; the vote is RETIRED (2026-08-11).** `/submit` ran the season:
+  it AUTO-ACCEPTED a project onto the `/submissions` board immediately (no approval queue;
+  moderation was delete-after via `/review`). The board closed 2026-08-16. The month-two
+  quadratic vote at `/vote` was retired before it decided anything - `/vote` and `/enter`
+  both 307-redirect away and are archive candidates. Finalists were picked by Zaal after
+  the board closed. There was no vote. Admin = Farcaster FID allowlist in `lib/auth.mjs`
+  (19640 zaal, 1057869 imanafrikah) + optional `ADMIN_KEY` fallback.
+- **August Finals run as three head-to-head BATTLES on WaveWarZ (supersedes the
+  2026-08-10 "six finalists all present live" design, and the older WaveWarZ-Base
+  prediction-market spec).** Two PEOPLE per track (finalists are people, not projects)
+  = six finalists, named 2026-08-17. Each track settles in one live battle in an X Space
+  hosted on the WaveWarZ account: artist Aug 24, creator Aug 27, builder Aug 29. Battles
+  run on live WaveWarZ community battles, NOT WaveWarZ-Base (which never shipped).
+  Judging = the three track mentors. Prize is $300 head-to-head ($70 per track winner,
+  $30 per runner-up) + $200 volume-weighted capped at $80/person - NOT equal shares.
+  **`data/finals.json` is the single source** for /august, /finals, /finals/live, /winners
+  and the next-battle card on /live: fill `date`/`time`/`watch`/`poll`/`space` per battle
+  and flip `status`, no HTML edit. Set `rank` + `settled:true` to make /winners render;
+  populate `data/season-1-results.json` + flip to `final` for /results. `/august` is the
+  canonical page. **`/finals/live` still describes the dead WaveWarZ-Base scaffold with
+  disabled Trade buttons - wire it or retire it.**
 - **Engagement/games layer:** `/play` + `/game` (ZAO 2048, monthly $Zabal prize via
   `/api/game` + `monthly-winner`), `/pops` collectibles, live `raffle`, `/dream-leads`
   demand board, `/mindful`, `/graph` (Bonfire/ecosystem knowledge graph), `ref` referrals,
@@ -142,10 +148,16 @@ later re-scheduling). Endpoints across:
 - **Signups:** Formspree team form `https://formspree.io/f/mlgvvoyd` (lead, mentor,
   snap), each tagged by `form_source`.
 - **Scheduling:** Cal.com `cal.com/zabal-gamez/workshop-session`, embedded on /lead + /info.
-- **Magnetiq:** the ZABAL Gamez collectible/magnet is the season registration +
-  brand-mementos + UGC-upload surface, at `app.magnetiq.xyz/brand/zabal/magnet/zabal-gamez`.
-  The site-wide "Insert Coin" nav button points to `collect.zabalgamez.com` - a branded
-  shortlink (DNS-level, not in `vercel.json`) to that magnet. Keep the two in sync.
+- **Magnetiq - PARKED (Zaal, 2026-08-25), not retired.** The partnership went quiet
+  2026-07-31 but may be picked back up, so nothing is being deleted: `api/magnetiq-ugc.mjs`,
+  the `docs/magnetiq-*` copy, and the `collect.zabalgamez.com` shortlink all stay in place.
+  Treat it as INACTIVE - do not describe it as the live registration surface, do not build
+  new work against it, and do not put it in fresh public copy. What it was: the ZABAL Gamez
+  collectible/magnet at `app.magnetiq.xyz/brand/zabal/magnet/zabal-gamez`, serving season
+  registration + brand mementos + UGC upload, with the site-wide "Insert Coin" nav button
+  pointing at `collect.zabalgamez.com` (a DNS-level shortlink, not in `vercel.json`).
+  "Insert Coin" still points there on ~50 pages. If Magnetiq comes back, that is the wire
+  already in place; if it does not, that button needs a new destination.
 - **Press:** `press.html` (`/press`) is the media kit; linked from every page footer.
 
 ## Git / PR conventions
@@ -184,8 +196,9 @@ every phase task split into `[OWNER]` (DMs, dates, assets) vs `[BUILD]` (repo wo
 owner-action subset.
 
 ## What's left (not code-blocked - owner actions)
-1. Magnetiq magnet - upload the 8 ZAO brand mementos + the collectible video (paste-ready
-   copy in `docs/magnetiq-zabal-gamez-collectible-page.md` + `docs/magnetiq-mementos-zao-brands-2026-05-28.md`).
+1. Magnetiq magnet - PARKED 2026-08-25, no action. If the partnership resumes, the
+   paste-ready copy is still in `docs/magnetiq-zabal-gamez-collectible-page.md` +
+   `docs/magnetiq-mementos-zao-brands-2026-05-28.md`.
 2. Cal.com booking questions - add handle/topic/format/notes to the event so bookings
    arrive with context.
 3. Announcements (yerbearserker first-workshop post + Day 0) - ON HOLD per the owner.
@@ -203,7 +216,7 @@ owner-action subset.
 
 ## Live links (do not break)
 - Luma calendar: https://luma.com/zao | yerbearserker Jun 1 RSVP: https://luma.com/7nfside5
-- Magnetiq magnet (register + collectibles): https://app.magnetiq.xyz/brand/zabal/magnet/zabal-gamez
+- Magnetiq magnet (PARKED 2026-08-25, kept for a possible return): https://app.magnetiq.xyz/brand/zabal/magnet/zabal-gamez
 - /zabal channel + group chat: farcaster.xyz/~/group/TTUJf88kRNt2s7Yb-KL0xQ
 
 ## Decision history
