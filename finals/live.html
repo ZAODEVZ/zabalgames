@@ -285,13 +285,22 @@
         var fs = (d && d.finalists) || [];
         var el = document.getElementById('finalist-rows');
         if (!el || !fs.length) return; // keep the placeholders until finalists are locked
-        var ranked = fs.slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+        // The roster shows as soon as finalists are locked, but PLACEMENTS do not.
+        // Ranks land in finals.json one battle at a time, so before settlement a
+        // rank-sorted list would put the tracks that have already run on top with
+        // numbers beside them and leave the rest on '--' - a half-finished
+        // leaderboard that announces results the season has not finished awarding.
+        // /winners gates on settled for the same reason; this page had no gate.
+        var settled = !!(d && d.settled);
+        var ranked = settled
+          ? fs.slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); })
+          : fs.slice();
         el.innerHTML = ranked.map(function (f) {
           var label = esc(f.name || f.handle || 'Finalist');
           var href = f.demo || (f.repo ? 'https://github.com/' + f.repo : '');
           var nameHtml = href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener" style="color: var(--cyan);">' + label + '</a>' : label;
           return '<div class="placeholder-row">' +
-            '<div class="placeholder-rank">' + (f.rank ? esc(String(f.rank)) : '--') + '</div>' +
+            '<div class="placeholder-rank">' + (settled && f.rank ? esc(String(f.rank)) : '--') + '</div>' +
             '<div><div class="placeholder-name-label">' + esc(f.handle || f.track || 'Finalist') + '</div>' +
             '<div class="placeholder-name">' + nameHtml + '</div></div>' +
             BARS +
