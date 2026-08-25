@@ -34,3 +34,6 @@ out/
 
 # Local working notes, not part of the site.
 AUGUST-LANE-BRIEF.md
+
+# Session handoff bundles - written by the /handoff skill, not part of the site.
+.handoffs/

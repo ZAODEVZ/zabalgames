@@ -1,5 +1,13 @@
 # ZABAL Gamez - Running TODO
 
+> **STALE AS OF 2026-08-25 - historical record, do not work from this file.**
+> Last real update was 2026-07-04, mid-July-open-build. The season has since moved on:
+> the board closed 2026-08-16, the quadratic vote was retired 2026-08-11, and the Finals
+> became three head-to-head WaveWarZ battles (Aug 24/27/29). The P0 list below still says
+> "blocks July judging" and is no longer actionable.
+> **Current open work lives in `docs/season-1-final-two-weeks-audit-2026-08-17.md`**
+> (the ordered remaining list through Aug 31) and in `CLAUDE.md` "Current status".
+
 > The live state of the build. Updated as commits land. See `docs/research/701-canonical-state.md` for the canonical event-level decisions; this file tracks the actual build / launch tasks.
 
 **Last updated:** 2026-07-03 (July open-build month - live board in [CURRENT] below; June + pre-launch ship logs preserved beneath it).

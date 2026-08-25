@@ -21,10 +21,16 @@ const ORIGIN = 'https://zabalgamez.com';
 const write = process.argv.includes('--write');
 
 // Internal / non-indexable pages to leave OUT of the sitemap.
+// Pages carrying <meta name="robots" content="noindex"> are skipped automatically
+// (see isNoindex below) - a noindex page in a sitemap is a contradiction, so it does
+// not need listing here. This set is for pages that ARE indexable but still should
+// not be advertised.
 const EXCLUDE = new Set([
-  'status', 'review', // internal ops dashboard, not public content
-  'leaderboard', 'referrers' // dead redirect stubs since the web-standalone cleanup (d867c85) - real content moved to /game and /play?ref=
+  'referrers' // redirect stub -> /game (also noindex; listed for clarity)
 ]);
+// NOTE: 'leaderboard' was excluded here as a "dead redirect stub" until 2026-08-25.
+// PR #638 turned it into the real Season 1 Roster page (canonical, no redirect), so
+// it is indexable again and now belongs in the sitemap.
 
 // Non-HTML routes worth keeping in the sitemap (e.g. the AI context file).
 const EXTRA = ['/llms.txt'];
@@ -63,7 +69,21 @@ for (const f of fs.readdirSync(ROOT)) if (f.endsWith('.html')) htmlFiles.push(f)
 if (fs.existsSync(path.join(ROOT, 'finals')))
   for (const f of fs.readdirSync(path.join(ROOT, 'finals'))) if (f.endsWith('.html')) htmlFiles.push('finals/' + f);
 
+// A page that tells crawlers noindex must not be advertised in the sitemap. Reading
+// the file is what keeps this honest as pages come and go, instead of a hand-kept list
+// that drifts (it did: /award is noindex and was being added).
+function isNoindex(rel) {
+  const head = fs.readFileSync(path.join(ROOT, rel), 'utf8').slice(0, 4000);
+  return /<meta[^>]+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(head);
+}
+
+const skippedNoindex = [];
 const staticRoutes = htmlFiles
+  .filter((f) => {
+    if (!isNoindex(f)) return true;
+    skippedNoindex.push(cleanRoute(f));
+    return false;
+  })
   .map((f) => cleanRoute(f))
   .filter((r) => !EXCLUDE.has(r.replace(/^\//, '')));
 
@@ -95,7 +115,11 @@ const xml =
 const prevCount = (existing.match(/<loc>/g) || []).length;
 console.log(`sitemap: ${entries.length} urls (was ${prevCount}) - ${staticRoutes.length} pages + ${recRoutes.length} recordings`);
 const added = entries.map((e) => e.route).filter((r) => !prev[r]);
+const routeSet = new Set(entries.map((e) => e.route));
+const removed = Object.keys(prev).filter((r) => !routeSet.has(r));
 if (added.length) console.log('added:', added.join(', '));
+if (removed.length) console.log('removed:', removed.join(', '));
+if (skippedNoindex.length) console.log('skipped (noindex):', skippedNoindex.join(', '));
 
 if (write) {
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
