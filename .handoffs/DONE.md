@@ -469,3 +469,42 @@ Creator/season: **poll URL**, **presdency.eth's HOOD link**, **artist winner**.
 
 Pasting any Space or poll URL is a data edit on `data/finals.json` with no code
 behind it - proven for the populated case, two URLs give two Reminder links.
+
+---
+
+# DONE-HANDOFF
+
+Convention 10 complete. Lane handed to a new Claude Code terminal, **"ZABAL
+builder battle"** - not ZOE.
+
+| Step | Result |
+|---|---|
+| 1. State appended | `dab6b00 docs: lane state for handoff` |
+| 2. Bundle written | `~/.zao/handoff/zabal-builder-0829/README.md` |
+| 3. This reply | committed here |
+
+**Bundle:** 5 sections, 5 tasks in section A. Secret + PII scan run as its own
+step before anything else - clean on secrets, phone numbers and emails.
+
+**Bonfire: 6 of 6 episodes posted, 0 failed.** Worth recording, because the
+`/bonfire` skill still documents the VPS as DOWN since 2026-08-26 - posting
+worked today, so that skill note is stale.
+
+**Inbox: dropped.** `zao-tracker handoff` created task
+`ce71d15e-9679-45a0-bd36-04b95f9da6b6`, owner Zaal, due 2026-08-31, slug
+`handoff-zabal-builder-0829`. The receiver can find it via `/cockpit` with no
+paste.
+
+**Clipboard: skipped** - opt-in per the skill, and the receiver is a same-mac
+terminal that can read the bundle path directly.
+
+**Not done, per the standing constraint:** no push, no merge, no rebase, no PR,
+and nothing posted anywhere. The bundle was NOT committed to git - same-mac
+receiver, so it stays a local draft artifact.
+
+**The one trap the receiver must not walk into:** foreign commit `7bc1067`
+(`orca.yaml`) is on this branch from another pane, hidden by the shared
+`zao-assistant` author, and will ride into main on merge unless someone decides
+otherwise. It is called out in the bundle's section A and section B.
+
+Pane left OPEN - Zaal closes.
