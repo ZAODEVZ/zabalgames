@@ -160,7 +160,7 @@ Deploys on Vercel zero-config: push to `main`, Vercel builds and deploys to zaba
 ## Related
 
 - **/zabal** channel - https://farcaster.xyz/~/channel/zabal
-- **The ZAO** - the 100+ member Farcaster community ZABAL Gamez serves
+- **The ZAO** - the Farcaster community of about 190 members ZABAL Gamez serves
 
 ## License
 
