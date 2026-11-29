@@ -41,7 +41,7 @@
       + '<nav class="arcade-foot-col" aria-label="Connect"><h4>Connect</h4>'
       + '<a href="https://farcaster.xyz/~/channel/zabal" target="_blank" rel="noopener">/zabal channel</a><a href="https://paragraph.com/@thezao" target="_blank" rel="noopener">Newsletter</a><a href="/press.html">Press + Media Kit</a><a href="/links.html">All Links</a><a href="/share.html">Share</a></nav>'
       + '</div>'
-      + '<div class="arcade-foot-bottom"><span class="pixel">INSERT COIN</span><span>zabalgamez.com - built with The ZAO</span></div>';
+      + '<div class="arcade-foot-bottom"><span class="pixel">INSERT COIN</span><span>zabalgamez.com - built with The ZAO</span><span><a href="https://context.thezao.com" target="_blank" rel="noopener" style="color:inherit">context.thezao.com</a></span></div>';
     document.body.appendChild(foot);
   }
 
