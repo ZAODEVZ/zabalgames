@@ -25,7 +25,7 @@
 
 export const config = { runtime: 'edge' };
 
-const OWNER = 'ZAODEVZ';
+const OWNER = process.env.VERCEL_GIT_REPO_OWNER || 'ZAODEVZ';
 const REPO = 'zabalgames';
 const BACKUP_PATH = 'backups/kv-latest.json';
 const WORKFLOW_FILE = 'kv-backup.yml';
