@@ -25,7 +25,18 @@ WHAT IT REMOVES, AND WHY EACH ONE
   zabal:profile:nonce:*   Short-lived auth nonces.
   zabal:notif:tokens      Push notification tokens.
   zabal:game:addr         Which handle owns which wallet.
+  zabal:clips:addr        The same, for clippers.
+  zabal:builds:fid        Which account owns which wallet.
   zabal:joins             The list of people who signed up.
+  *:voters:*              Who voted for or liked one item. The counts are kept.
+  zabal:present:*, zabal:live:present   Who was on the site on a given day.
+  zg:bonfire:*            What people typed into the search box.
+  rl:*, zabal:gamenonce:*, zabal:winqueue   Short-lived. A rate-limit key can hold an IP address.
+
+  Wallet addresses that stand alone as a value or a field name, replaced in place.
+  Cast hashes have the same shape and are public, so `castHash` and the list of cast
+  hashes already read are left alone. An address inside a sentence stays: that is text
+  the entrant wrote for the public page.
 
   ...plus every email-shaped string in any remaining value, replaced in place.
   Submission documents carry entrant contact details, so dropping whole keys is
@@ -60,7 +71,16 @@ DROP_PREFIXES = (
     "zabal:profile:nonce:",
     # Who owns which wallet, and who signed up. The app shows counts and scores, not these lists.
     "zabal:game:addr",
+    "zabal:clips:addr",
+    "zabal:builds:fid",
     "zabal:joins",
+    # Who was here, what they searched for, and short-lived keys.
+    "zabal:present:",
+    "zabal:live:present",
+    "zg:bonfire:",
+    "rl:",
+    "zabal:gamenonce:",
+    "zabal:winqueue",
     # Referral attribution. Every one of these keys is a social-graph edge - "this handle
     # brought that submitter" - that neither party published, and the whole point of the
     # Season 2 referral design is that it is INVISIBLE. Committing it to a public repo is the
@@ -68,6 +88,8 @@ DROP_PREFIXES = (
     "zabal:ref:",
 )
 DROP_EXACT = ("zabal:notif:tokens",)
+# Every "who voted for this" set has this in the middle of its name.
+DROP_CONTAINS = (":voters:",)
 
 # DELIBERATELY DUPLICATED - do not refactor these two into one list.
 #
@@ -86,10 +108,19 @@ FORBIDDEN_IN_OUTPUT = (
     "zabal:agent:",
     "zabal:game:addr",
     "zabal:joins",
+    "zabal:clips:addr",
+    "zabal:builds:fid",
+    "zabal:present:",
+    "zabal:live:present",
+    "zg:bonfire:",
+    "rl:",
+    "zabal:gamenonce:",
+    "zabal:winqueue",
     "zabal:profile:nonce:",
     "zabal:notif:tokens",
     "zabal:ref:",
 )
+FORBIDDEN_ANYWHERE_IN_KEY = re.compile(r":voters:")
 
 # Fields removed wherever they appear inside a value. Submissions are committed whole, so
 # dropping keys is not enough. Matched without case, "_" or "-". `reviewNote` is a private
@@ -102,6 +133,38 @@ CREDENTIAL_FIELD = re.compile(
     r"(tokens?|tokenhash|secrets?|passwords?|passphrase|nonces?|(api|private|access|auth|admin|signing)keys?|credentials?|jwt|bearer)$"
 )
 PRIVATE_FIELD = re.compile(r"^(reviewnote|wallet|walletaddress)$")
+
+# Lists whose members are data: a handle, a repo, an id. A repo
+# called "launch-token" is an ordinary name, not a credential field. The site stores no record
+# as a flat list today. A list under any other key IS read as name, value.
+DATA_LISTS = (
+    "qv:tally:",
+    "zabal:activity:",
+    "zabal:buildideas:",
+    "zabal:buildideavotes:",
+    "zabal:builds",
+    "zabal:buildvotes:",
+    "zabal:clipbounties:",
+    "zabal:cliplikes:",
+    "zabal:clips:",
+    "zabal:commentlikes:",
+    "zabal:comments:",
+    "zabal:dreamvotes:",
+    "zabal:finals:picks",
+    "zabal:game:",
+    "zabal:intake:",
+    "zabal:points:",
+    "zabal:pops:",
+    "zabal:raffle:",
+    "zabal:scores:",
+    "zabal:subs:",
+)
+
+WALLET = re.compile(r"\s*0[xX][0-9a-fA-F]{40}\s*")
+WALLET_PLACEHOLDER = "[redacted-wallet]"
+# These hold cast hashes, which are public and look the same as a wallet.
+CAST_HASH_FIELD = "castHash"
+CAST_HASH_KEYS = ("zabal:intake:poidh:seen",)
 
 
 def plain_name(name):
@@ -119,32 +182,54 @@ def as_json(value):
     return None
 
 
-def looks_like_a_hash(value):
-    """A Redis hash comes back as one flat list: name, value, name, value."""
+def is_record_list(key, value):
+    """True for a list that has to be read as name, value, name, value."""
     return (
-        len(value) >= 2
+        isinstance(value, list)
+        and not key.startswith(DATA_LISTS)
+        and len(value) >= 2
         and len(value) % 2 == 0
         and all(isinstance(name, str) and name for name in value[::2])
     )
 
 
 def private_fields(value):
-    """Names of non-empty private fields at any depth, in objects, JSON text and flat hashes."""
+    """Names of non-empty private fields at any depth, in objects and JSON text."""
     inner = as_json(value)
     if inner is not None:
         return private_fields(inner)
-    if isinstance(value, dict):
-        pairs = list(value.items())
-    elif isinstance(value, list):
-        pairs = list(zip(value[::2], value[1::2])) if looks_like_a_hash(value) else []
-    else:
+    if isinstance(value, list):
+        return set().union(*(private_fields(v) for v in value))
+    if not isinstance(value, dict):
         return set()
     named = {
-        str(k) for k, v in pairs
+        str(k) for k, v in value.items()
         if v and (CREDENTIAL_FIELD.search(plain_name(k)) or PRIVATE_FIELD.search(plain_name(k)))
     }
-    children = value.values() if isinstance(value, dict) else value
-    return named.union(*(private_fields(v) for v in children))
+    return named.union(*(private_fields(v) for v in value.values()))
+
+
+def private_fields_in_export(data):
+    found = set()
+    for key, value in data.items():
+        found |= private_fields(value)
+        if is_record_list(key, value):
+            found |= private_fields([{k: v} for k, v in zip(value[::2], value[1::2])])
+    return found
+
+
+def wallets_left(value, name=None):
+    """How many bare addresses are still there, not counting cast hashes."""
+    inner = as_json(value)
+    if inner is not None:
+        return wallets_left(inner)
+    if isinstance(value, str):
+        return int(name != CAST_HASH_FIELD and bool(WALLET.fullmatch(value)))
+    if isinstance(value, list):
+        return sum(wallets_left(v) for v in value)
+    if isinstance(value, dict):
+        return sum(bool(WALLET.fullmatch(str(k))) + wallets_left(v, k) for k, v in value.items())
+    return 0
 
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -196,7 +281,8 @@ def redact(doc):
         if key in DROP_EXACT:
             dropped[key] = dropped.get(key, 0) + 1
             continue
-        prefix = next((p for p in DROP_PREFIXES if key.startswith(p)), None)
+        prefix = next((p for p in DROP_PREFIXES if key.startswith(p)), None) or next(
+            (p for p in DROP_CONTAINS if p in key), None)
         if prefix:
             dropped[prefix] = dropped.get(prefix, 0) + 1
             continue
@@ -211,39 +297,56 @@ def redact(doc):
     refs_dropped = [0]
     fields_dropped = [0]
 
-    def drop(name, value):
+    wallets_masked = [0]
+
+    def drop(name, value, typed_by_entrant=False):
         if name == "ref" and isinstance(value, (str, type(None))):
             refs_dropped[0] += bool(value)
             return True
-        if plain_name(name) in DROP_FIELDS:
+        plain = plain_name(name)
+        # An entrant picks the names inside `fields`, so an odd one is taken out here
+        # and does not reach the check at the end, which is for the fields we name ourselves.
+        if plain in DROP_FIELDS or (typed_by_entrant and (CREDENTIAL_FIELD.search(plain) or PRIVATE_FIELD.search(plain))):
             fields_dropped[0] += 1
             return True
         return False
 
-    def strip(value):
+    def mask(text):
+        if not WALLET.fullmatch(text):
+            return text
+        wallets_masked[0] += 1
+        return WALLET_PLACEHOLDER
+
+    def strip(value, name=None):
         inner = as_json(value)
         if inner is not None:
-            clean = strip(inner)
+            clean = strip(inner, name)
             # Rewritten only when something was taken out, so other values keep their exact text.
             return value if clean == inner else json.dumps(clean, ensure_ascii=False, separators=(",", ":"))
+        if isinstance(value, str):
+            return value if name == CAST_HASH_FIELD else mask(value)
         if isinstance(value, dict):
-            return {k: strip(v) for k, v in value.items() if not drop(k, v)}
+            return {mask(str(k)): strip(v, k) for k, v in value.items() if not drop(k, v, name == "fields")}
         if isinstance(value, list):
-            if looks_like_a_hash(value):
-                pairs = zip(value[::2], value[1::2])
-                return [x for k, v in pairs if not drop(k, v)
-                        for x in (strip(k), strip(v))]
             return [strip(v) for v in value]
         return value
 
-    kept = {k: strip(v) for k, v in kept.items()}
+    def strip_key(key, value):
+        if key in CAST_HASH_KEYS:
+            return value
+        if is_record_list(key, value):
+            pairs = zip(value[::2], value[1::2])
+            return [x for k, v in pairs if not drop(k, v) for x in (mask(k), strip(v, k))]
+        return strip(value)
+
+    kept = {k: strip_key(k, v) for k, v in kept.items()}
 
     out = dict(doc)
     out["data"] = kept
     out["count"] = len(kept)
     out["redacted"] = {
         "note": (
-            "This repository is public. Per-voter ballots, auth tokens/nonces and "
+            "This repository is public. Per-voter ballots, auth tokens/nonces, wallets and "
             "entrant email addresses are removed before commit. For a complete "
             "restore use GET /api/export with the admin key."
         ),
@@ -252,6 +355,7 @@ def redact(doc):
         "emails_redacted": counter[0],
         "referrals_stripped": refs_dropped[0],
         "fields_stripped": fields_dropped[0],
+        "wallets_masked": wallets_masked[0],
     }
     return out
 
@@ -278,13 +382,18 @@ def main():
     # passes automatically the moment that list is wrong.
     for key in out["data"]:
         hit = next((f for f in FORBIDDEN_IN_OUTPUT if key == f or key.startswith(f)), None)
+        hit = hit or (FORBIDDEN_ANYWHERE_IN_KEY.search(key) and ":voters:")
         if hit:
             raise SystemExit(
                 "redaction failed: %s survived (matches forbidden pattern %r). "
                 "This repo is PUBLIC - refusing to write the backup." % (key, hit)
             )
 
-    named = sorted(private_fields(out["data"]))
+    wallets = sum(wallets_left(v) for k, v in out["data"].items() if k not in CAST_HASH_KEYS)
+    if wallets:
+        raise SystemExit("redaction failed: %d wallet address(es) survived" % wallets)
+
+    named = sorted(private_fields_in_export(out["data"]))
     if named:
         raise SystemExit("redaction failed: private field(s) survived: %s" % ", ".join(named))
 

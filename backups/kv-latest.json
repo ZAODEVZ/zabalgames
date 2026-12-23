@@ -1,5 +1,5 @@
 {
- "count": 62,
+ "count": 58,
  "data": {
   "qv:tally:artist": [
    "19",
@@ -96,26 +96,16 @@
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x15bb86f1e68738021a41f7c0e40f5b92f6ddbec5\",\"ts\":1788099307210}"
   ],
   "zabal:builds": [
-   "0xcf74bbbddbb7ed5129a715f20d1cc34fe1124fe4",
+   "[redacted-wallet]",
    "[\"Earnwithalee7890/x402-conduit\"]",
-   "0x2805e9dbce2839c5feae858723f9499f15fd88cf",
+   "[redacted-wallet]",
    "[\"bankrdex/HOODIE\"]",
-   "0x3e68aed94c80ea7822082a0ed9201e77f006f13f",
+   "[redacted-wallet]",
    "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
-   "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
+   "[redacted-wallet]",
    "[\"ZAODEVZ/zabalgames\"]",
-   "0x7d79e902482469da64977d2b0977120c77029593",
+   "[redacted-wallet]",
    "[\"BrandonDucar/proof-drop-zabal\"]"
-  ],
-  "zabal:builds:fid": [
-   "0xcf74bbbddbb7ed5129a715f20d1cc34fe1124fe4",
-   "520364",
-   "0x2805e9dbce2839c5feae858723f9499f15fd88cf",
-   "1079922",
-   "0x3e68aed94c80ea7822082a0ed9201e77f006f13f",
-   "1538246",
-   "0x7d79e902482469da64977d2b0977120c77029593",
-   "1477142"
   ],
   "zabal:builds:track": [
    "BrandonDucar/proof-drop-zabal",
@@ -126,9 +116,6 @@
    "builder",
    "bankrdex/HOODIE",
    "artist"
-  ],
-  "zabal:commentlike:voters:v1:mqdz6tcg-f5k": [
-   "19640"
   ],
   "zabal:commentlikes:v1:recordings/9": [
    "mqdz6tcg-f5k",
@@ -163,9 +150,6 @@
    "0xdd5926067007d112f02d9e767e7f05c27eb0956c"
   ],
   "zabal:live:notif-seq": 17,
-  "zabal:present:2026-12-22": [
-   "1321999"
-  ],
   "zabal:scores:v1": [
    "1020531",
    "2",
@@ -1430,12 +1414,6 @@
    "1796991709496",
    "31",
    "1798011848351"
-  ],
-  "zg:bonfire:queries:v1": [
-   "{\"q\":\"ZABAL Gamez\",\"ts\":1796891529827}",
-   "{\"q\":\"WaveWarZ\",\"ts\":1796891529575}",
-   "{\"q\":\"ZABAL Gamez\",\"ts\":1796891528450}",
-   "{\"q\":\"empire\",\"ts\":1780860864804}"
   ]
  },
  "generated": "2026-12-23T12:25:39.278Z",
@@ -1445,13 +1423,18 @@
   "emails_redacted": 22,
   "fields_stripped": 63,
   "keys_dropped": {
+   ":voters:": 1,
    "qv:ballots:": 3,
+   "zabal:builds:fid": 1,
    "zabal:game:addr": 1,
-   "zabal:joins": 1
+   "zabal:joins": 1,
+   "zabal:present:": 1,
+   "zg:bonfire:": 1
   },
-  "keys_kept": 62,
-  "note": "This repository is public. Per-voter ballots, auth tokens/nonces and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
-  "referrals_stripped": 0
+  "keys_kept": 58,
+  "note": "This repository is public. Per-voter ballots, auth tokens/nonces, wallets and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
+  "referrals_stripped": 0,
+  "wallets_masked": 5
  },
  "truncated": false,
  "types": {

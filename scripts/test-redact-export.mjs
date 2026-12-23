@@ -163,6 +163,56 @@ try {
     else fail(`an unlisted private field in ${shape} was published`);
   }
 
+  // --- 2e. wallets, voter lists and visits go; cast hashes and text written for the public stay ---
+  const hex = (n) => '0x' + String(n).repeat(40);
+  const people = run(REDACTOR, { ok: true, data: {
+    'zabal:builds': [hex(1), JSON.stringify(['acme/launch-token'])],
+    'zabal:builds:fid': [hex(1), '7'],
+    'zabal:clips:addr': ['someone', hex(2)],
+    'zabal:new': { [hex(3)]: { note: ` ${hex(4)} ` } },
+    'zabal:activity:v1': [JSON.stringify({ castHash: hex(5), payTo: hex(6) })],
+    'zabal:intake:poidh:seen': [hex(7), hex(8)],
+    'zabal:sub:v1:1': { answer: `our token is ${hex(9)} on base` },
+    'zabal:commentlike:voters:v1:c1': ['fid-901'], 'zabal:buildvote:voters:v1:acme/x': ['fid-902'],
+    'zabal:present:2026-12-22': ['fid-903'], 'zabal:live:present': ['fid-904', '1'],
+    'zg:bonfire:queries:v1': [JSON.stringify({ q: 'fid-905' })], 'zg:bonfire:pending': ['fid-906'],
+    'rl:join:203.0.113.9': 1, 'zabal:gamenonce:n1': 'fid-907', 'zabal:winqueue': ['fid-908'],
+  } });
+  if (people.exit !== 0) fail(`the redactor exited ${people.exit} on the people export: ${people.stdout.trim()}`);
+  else {
+    const blob = JSON.stringify(people.out.data);
+    const left = [1, 2, 3, 4, 6].filter((n) => blob.includes(hex(n)));
+    if (left.length) fail(`wallet(s) survived: ${left.join(', ')}`); else ok('bare wallets are masked in names, values and JSON text');
+    if ([5, 7, 8, 9].every((n) => blob.includes(hex(n))) && blob.includes('acme/launch-token')) ok('cast hashes, public text and repo names are kept');
+    else fail('a cast hash, public text or a repo name was lost');
+    if (/fid-90|203\.0\.113/.test(blob)) fail('a voter, visitor, search or IP address survived'); else ok('voter lists, visits, searches and IP keys are dropped');
+  }
+
+  // --- 2f. ordinary names must not stop the backup or lose a neighbour ---
+  const NAMES = {
+    'zabal:builds:track': ['acme/launch-token', 'builder', 'wallet', 'artist'],
+    'zabal:scores:v1': ['basetoken', '12', 'ref', '3'],
+    'zabal:game:all:zao2048': ['wallet', '99', 'secret', '5'],
+    'zabal:subs:byhandle:jwt': ['1', '2'],
+    'zabal:sub:v1:2': { handle: 'x', tags: ['wallet', 'keep-me'], fields: { authtoken: 'typed-by-entrant', project: 'Kept' } },
+  };
+  const names = run(REDACTOR, { ok: true, data: NAMES });
+  if (names.exit !== 0) fail(`an ordinary name stopped the backup: ${names.stdout.trim()}`);
+  else {
+    const lists = Object.keys(NAMES).filter((k) => Array.isArray(NAMES[k]));
+    const same = lists.every((k) => JSON.stringify(names.out.data[k]) === JSON.stringify(NAMES[k]));
+    const sub = names.out.data['zabal:sub:v1:2'];
+    if (same && sub.tags.length === 2 && sub.fields.project === 'Kept') ok('names such as "launch-token", "wallet" and "ref" are kept in lists');
+    else fail('an ordinary name in a list was changed or dropped');
+    if (sub.fields.authtoken) fail('a credential-named form entry was published'); else ok('a credential-named form entry is removed without stopping the backup');
+  }
+
+  // --- 2g. the wallet check at the end works when the masking does not ---
+  const noMask = join(tmp, 'nomask.py');
+  writeFileSync(noMask, readFileSync(REDACTOR, 'utf8').replace(/^WALLET_PLACEHOLDER = .*$/m, `WALLET_PLACEHOLDER = "${hex(1)}"`));
+  if (run(noMask, { ok: true, data: { 'zabal:builds': [hex(1), '[]'] } }).exit !== 0) ok('a wallet that is not masked stops the run');
+  else fail('an unmasked wallet was published');
+
   // --- 2d. a failed read must not replace a good backup ---
   const hollow = Object.fromEntries(Object.keys(EXPORT.data).map((k) => [k, null]));
   if (run(REDACTOR, { ok: true, data: hollow }).exit !== 0) ok('refuses an export whose values are all empty');
