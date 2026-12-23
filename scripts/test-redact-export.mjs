@@ -188,6 +188,26 @@ try {
     if (/fid-90|203\.0\.113/.test(blob)) fail('a voter, visitor, search or IP address survived'); else ok('voter lists, visits, searches and IP keys are dropped');
   }
 
+  const idOf = (n) => `${hex(n)}:my-project`;
+  const intake = run(REDACTOR, { ok: true, data: {
+    [`zabal:intake:builder:${hex(1)}`]: [idOf(1)],
+    [`zabal:intake:builder:${hex(2)}`]: [idOf(2)],
+    'zabal:intake:feed': [idOf(1), '10', idOf(2), '20'],
+    'zabal:intake:items': [idOf(1), JSON.stringify({ id: idOf(1), castHash: hex(5) }), idOf(2), JSON.stringify({ id: idOf(2) })],
+    'zabal:comments:v1:deep.person@yahoo.co.uk': ['c1', '{}'],
+    'zabal:sub:v1:3': { sourceEventId: 'mail-event-1', answer: `https://example.com/token/${hex(9)}` },
+  } });
+  if (intake.exit !== 0) fail(`the redactor exited ${intake.exit} on the intake export: ${intake.stdout.trim()}`);
+  else {
+    const blob = JSON.stringify(intake.out.data);
+    if ([1, 2].some((n) => blob.includes(hex(n)))) fail('a wallet inside an id or a key name survived');
+    else ok('wallets inside ids and key names are masked');
+    if (Object.keys(intake.out.data).length === 6 && new Set(intake.out.data['zabal:intake:feed']).size === 4
+      && blob.includes(':my-project') && blob.includes(hex(5)) && blob.includes(hex(9))) ok('two masked builders stay two records, and cast hashes and links are kept');
+    else fail('masking merged two records or removed a cast hash or a link');
+    if (/yahoo|mail-event-1/.test(blob)) fail('an email in a key name or an email event id survived'); else ok('emails in key names and email event ids are removed');
+  }
+
   // --- 2f. ordinary names must not stop the backup or lose a neighbour ---
   const NAMES = {
     'zabal:builds:track': ['acme/launch-token', 'builder', 'wallet', 'artist'],
@@ -212,6 +232,10 @@ try {
   writeFileSync(noMask, readFileSync(REDACTOR, 'utf8').replace(/^WALLET_PLACEHOLDER = .*$/m, `WALLET_PLACEHOLDER = "${hex(1)}"`));
   if (run(noMask, { ok: true, data: { 'zabal:builds': [hex(1), '[]'] } }).exit !== 0) ok('a wallet that is not masked stops the run');
   else fail('an unmasked wallet was published');
+  for (const [where, data] of Object.entries({ 'a key name': { [`zabal:intake:builder:${hex(1)}`]: ['x'] }, 'an id': { 'zabal:intake:feed': [idOf(1), '1'] } })) {
+    if (run(noMask, { ok: true, data }).exit !== 0) ok(`a wallet left in ${where} stops the run`);
+    else fail(`a wallet left in ${where} was published`);
+  }
 
   // --- 2d. a failed read must not replace a good backup ---
   const hollow = Object.fromEntries(Object.keys(EXPORT.data).map((k) => [k, null]));

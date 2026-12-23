@@ -33,9 +33,10 @@ WHAT IT REMOVES, AND WHY EACH ONE
   zg:bonfire:*            What people typed into the search box.
   rl:*, zabal:gamenonce:*, zabal:winqueue   Short-lived. A rate-limit key can hold an IP address.
 
-  Wallet addresses that stand alone as a value or a field name, replaced in place.
+  Wallet addresses that stand alone or sit inside an id, in values, field names and key
+  names, replaced in place. Each wallet gets its own number, so two records stay two.
   Cast hashes have the same shape and are public, so `castHash` and the list of cast
-  hashes already read are left alone. An address inside a sentence stays: that is text
+  hashes already read are left alone. An address inside a sentence or a link stays: that is text
   the entrant wrote for the public page.
 
   ...plus every email-shaped string in any remaining value, replaced in place.
@@ -125,14 +126,14 @@ FORBIDDEN_ANYWHERE_IN_KEY = re.compile(r":voters:")
 # Fields removed wherever they appear inside a value. Submissions are committed whole, so
 # dropping keys is not enough. Matched without case, "_" or "-". `reviewNote` is a private
 # note to one entrant, and a submission's `wallet` is shown to its owner only.
-DROP_FIELDS = ("edittoken", "tokenhash", "reviewnote", "wallet")
+DROP_FIELDS = ("edittoken", "tokenhash", "reviewnote", "wallet", "sourceeventid", "sourcemessageid")
 
 # The verifier's own rule, kept apart from DROP_FIELDS for the reason given above: any
 # field whose name says it is a credential fails the run, including ones added later.
 CREDENTIAL_FIELD = re.compile(
     r"(tokens?|tokenhash|secrets?|passwords?|passphrase|nonces?|(api|private|access|auth|admin|signing)keys?|credentials?|jwt|bearer)$"
 )
-PRIVATE_FIELD = re.compile(r"^(reviewnote|wallet|walletaddress)$")
+PRIVATE_FIELD = re.compile(r"^(reviewnote|wallet|walletaddress|source(event|message)id)$")
 
 # Lists whose members are data: a handle, a repo, an id. A repo
 # called "launch-token" is an ordinary name, not a credential field. The site stores no record
@@ -160,8 +161,8 @@ DATA_LISTS = (
     "zabal:subs:",
 )
 
-WALLET = re.compile(r"\s*0[xX][0-9a-fA-F]{40}\s*")
-WALLET_PLACEHOLDER = "[redacted-wallet]"
+WALLET = re.compile(r"0[xX][0-9a-fA-F]{40}(?![0-9a-fA-F])")
+WALLET_PLACEHOLDER = "[redacted-wallet-%d]"
 # These hold cast hashes, which are public and look the same as a wallet.
 CAST_HASH_FIELD = "castHash"
 CAST_HASH_KEYS = ("zabal:intake:poidh:seen",)
@@ -218,17 +219,24 @@ def private_fields_in_export(data):
     return found
 
 
+def holds_wallet(text):
+    """The verifier's own test: an address that is the whole text or part of an id, not of a sentence or a link."""
+    words = text.split()
+    return len(words) == 1 and "://" not in text and any(
+        len(run) == 42 for run in re.findall(r"0x[0-9a-f]+", words[0].lower()))
+
+
 def wallets_left(value, name=None):
-    """How many bare addresses are still there, not counting cast hashes."""
+    """How many addresses are still there, not counting cast hashes."""
     inner = as_json(value)
     if inner is not None:
         return wallets_left(inner)
     if isinstance(value, str):
-        return int(name != CAST_HASH_FIELD and bool(WALLET.fullmatch(value)))
+        return int(name != CAST_HASH_FIELD and holds_wallet(value))
     if isinstance(value, list):
         return sum(wallets_left(v) for v in value)
     if isinstance(value, dict):
-        return sum(bool(WALLET.fullmatch(str(k))) + wallets_left(v, k) for k, v in value.items())
+        return sum(holds_wallet(str(k)) + wallets_left(v, k) for k, v in value.items())
     return 0
 
 
@@ -260,7 +268,7 @@ def scrub_emails(value, counter):
     if isinstance(value, list):
         return [scrub_emails(v, counter) for v in value]
     if isinstance(value, dict):
-        return {k: scrub_emails(v, counter) for k, v in value.items()}
+        return {scrub_emails(k, counter): scrub_emails(v, counter) for k, v in value.items()}
     return value
 
 
@@ -289,7 +297,7 @@ def redact(doc):
         kept[key] = value
 
     counter = [0]
-    kept = {k: scrub_emails(v, counter) for k, v in kept.items()}
+    kept = {scrub_emails(k, counter): scrub_emails(v, counter) for k, v in kept.items()}
 
     # Dropping whole keys is not enough: the referrer handle rides INSIDE each submission
     # value as `ref`, and submissions are committed whole. Strip the field wherever it
@@ -298,6 +306,7 @@ def redact(doc):
     fields_dropped = [0]
 
     wallets_masked = [0]
+    numbers = {}
 
     def drop(name, value, typed_by_entrant=False):
         if name == "ref" and isinstance(value, (str, type(None))):
@@ -312,10 +321,13 @@ def redact(doc):
         return False
 
     def mask(text):
-        if not WALLET.fullmatch(text):
+        if len(text.split()) != 1 or "://" in text:
             return text
-        wallets_masked[0] += 1
-        return WALLET_PLACEHOLDER
+
+        def number(match):
+            wallets_masked[0] += 1
+            return WALLET_PLACEHOLDER.replace("%d", str(numbers.setdefault(match.group(0).lower(), len(numbers) + 1)))
+        return WALLET.sub(number, text)
 
     def strip(value, name=None):
         inner = as_json(value)
@@ -339,7 +351,7 @@ def redact(doc):
             return [x for k, v in pairs if not drop(k, v) for x in (mask(k), strip(v, k))]
         return strip(value)
 
-    kept = {k: strip_key(k, v) for k, v in kept.items()}
+    kept = {mask(k): strip_key(k, v) for k, v in kept.items()}
 
     out = dict(doc)
     out["data"] = kept
@@ -390,6 +402,7 @@ def main():
             )
 
     wallets = sum(wallets_left(v) for k, v in out["data"].items() if k not in CAST_HASH_KEYS)
+    wallets += sum(holds_wallet(k) for k in out["data"])
     if wallets:
         raise SystemExit("redaction failed: %d wallet address(es) survived" % wallets)
 

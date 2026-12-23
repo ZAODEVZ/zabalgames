@@ -371,8 +371,6 @@
    "project": "N3M3SIS - THE CALL OUT",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785184357452,
    "updatedTs": 1785184357452
@@ -401,8 +399,6 @@
    "project": "NeonTetris",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785195744881,
    "updatedTs": 1785195744881
@@ -433,8 +429,6 @@
    "promptId": "project",
    "publishedTs": 1785230528026,
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785230494710,
    "updatedTs": 1785230528026
@@ -463,8 +457,6 @@
    "project": "Stacks",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785230824364,
    "updatedTs": 1785230824364
@@ -493,8 +485,6 @@
    "project": "SURFBOARD",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785248958496,
    "updatedTs": 1785248958496
@@ -523,8 +513,6 @@
    "project": "ZAO Artist Value Ledger",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785411977111,
    "updatedTs": 1785411977111
@@ -553,8 +541,6 @@
    "project": "Ledger",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "draft",
    "ts": 1785561561991,
    "updatedTs": 1785561561991
@@ -583,8 +569,6 @@
    "project": "ColorZAO",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785594260559,
    "updatedTs": 1785594260559
@@ -613,8 +597,6 @@
    "project": "HOOD",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "draft",
    "ts": 1785600509818,
    "updatedTs": 1785600509818
@@ -643,8 +625,6 @@
    "project": "How Artists can Blend Different Music Genres Successfully",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785678204481,
    "updatedTs": 1785678204481
@@ -689,8 +669,6 @@
    "project": "sentra",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1786280161534,
    "updatedTs": 1786280161534
@@ -719,8 +697,6 @@
    "project": "\u0e40\u0e21\u0e23\u0e35",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1786777055090,
    "updatedTs": 1786777055090
@@ -749,8 +725,6 @@
    "project": "LoreJam",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1789446573867,
    "updatedTs": 1789446573867
@@ -779,8 +753,6 @@
    "project": "Offertly + Rechnungly Bundle",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1790589630195,
    "updatedTs": 1790589630195
@@ -809,8 +781,6 @@
    "project": "AI \ub9cc\ud654 \ubc88\uc5ed\uae30",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1790851194208,
    "updatedTs": 1790851194208
@@ -839,8 +809,6 @@
    "project": "EffectCraft",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1793069557671,
    "updatedTs": 1793069557671
@@ -869,8 +837,6 @@
    "project": "EffectCraft",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1793069642604,
    "updatedTs": 1793069642604
@@ -899,8 +865,6 @@
    "project": "BULLY Crypto Agent",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1794841304378,
    "updatedTs": 1794841304378
@@ -929,8 +893,6 @@
    "project": "Datacircle",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1794891678229,
    "updatedTs": 1794891678229
@@ -959,8 +921,6 @@
    "project": "Canvas64 \u2014 creator profile takeover experiment",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1796059422893,
    "updatedTs": 1796059422893
@@ -990,8 +950,6 @@
    "project": "GundariuM",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "draft",
    "ts": 1784862501183,
    "updatedTs": 1784862634963
@@ -1020,8 +978,6 @@
    "project": "Nano Banana 3 - Campaign Visual Sketchbook",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1796991709496,
    "updatedTs": 1796991709496
@@ -1050,8 +1006,6 @@
    "project": "WINLUMA \u2014 A game night in your browser",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1798011848351,
    "updatedTs": 1798011848351
@@ -1081,8 +1035,6 @@
    "project": "surfboard by n3m3sis",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "pending",
    "ts": 1784909644589,
    "updatedTs": 1784909898390
@@ -1112,8 +1064,6 @@
    "project": "QA Test Project - Artist Track",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1784997250081,
    "updatedTs": 1784998264772
@@ -1142,8 +1092,6 @@
    "project": "QA Test Project - Creator Track",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1784997983762,
    "updatedTs": 1784997983762
@@ -1172,8 +1120,6 @@
    "project": "ZABAL Artwork",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785004607839,
    "updatedTs": 1785004607839
@@ -1202,8 +1148,6 @@
    "project": "TayDex \u2014 Creator-Led Prediction Markets on Base",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785052079320,
    "updatedTs": 1785052079320
@@ -1232,8 +1176,6 @@
    "project": "ZABAL GAMEZ SONG & VIDEO",
    "promptId": "project",
    "source": "web",
-   "sourceEventId": null,
-   "sourceMessageId": null,
    "status": "approved",
    "ts": 1785184351533,
    "updatedTs": 1785184351533
@@ -1420,21 +1362,13 @@
  "ok": true,
  "prefix": null,
  "redacted": {
-  "emails_redacted": 22,
-  "fields_stripped": 63,
-  "keys_dropped": {
-   ":voters:": 1,
-   "qv:ballots:": 3,
-   "zabal:builds:fid": 1,
-   "zabal:game:addr": 1,
-   "zabal:joins": 1,
-   "zabal:present:": 1,
-   "zg:bonfire:": 1
-  },
+  "emails_redacted": 0,
+  "fields_stripped": 58,
+  "keys_dropped": {},
   "keys_kept": 58,
   "note": "This repository is public. Per-voter ballots, auth tokens/nonces, wallets and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
   "referrals_stripped": 0,
-  "wallets_masked": 5
+  "wallets_masked": 0
  },
  "truncated": false,
  "types": {
