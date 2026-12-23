@@ -129,6 +129,48 @@ try {
   if (later.exit !== 0 && !later.stdout.includes('made-up')) ok('an unlisted credential field stops the run, by name only');
   else fail('an unlisted credential field was published or its value was printed');
 
+  // --- 2c. the shapes Upstash really returns: JSON text inside a value, and a flat name/value list ---
+  const SHAPES = {
+    'zabal:agent:by:someone': 'agent-token-1',
+    'zabal:agent:byfid:7': 'agent-token-2',
+    'zabal:game:addr': ['someone', 'wallet-1'],
+    'zabal:joins': ['7', JSON.stringify({ username: 'joined-person' })],
+    'zabal:sub:v1:1': JSON.stringify({ handle: 'a', editToken: 'text-token', fields: { wallet: 'wallet-2' } }),
+    'zabal:sub:v1:2': ['handle', 'b', 'editToken', 'flat-token', 'reviewNote', 'private-note'],
+    'zabal:intake:items': ['id1', JSON.stringify({ wallet: 'wallet-3', project: 'kept project' })],
+    'zabal:subs:recent': ['1', '10', '2', '20'],
+    'zabal:text': '{not json, kept as is',
+  };
+  const s = run(REDACTOR, { ok: true, data: SHAPES });
+  if (s.exit !== 0) fail(`the redactor exited ${s.exit} on the shapes export: ${s.stdout.trim()}`);
+  else {
+    const blob = JSON.stringify(s.out.data);
+    const left = ['agent-token-1', 'agent-token-2', 'wallet-1', 'wallet-2', 'wallet-3', 'joined-person',
+      'text-token', 'flat-token', 'private-note'].filter((v) => blob.includes(v));
+    if (left.length) fail(`private value(s) survived in JSON text or a flat list: ${left.join(', ')}`);
+    else ok('private values inside JSON text and flat lists are removed');
+    if (blob.includes('kept project') && s.out.data['zabal:text'] === SHAPES['zabal:text']
+      && JSON.stringify(s.out.data['zabal:subs:recent']) === JSON.stringify(SHAPES['zabal:subs:recent'])) ok('everything else in those shapes is kept');
+    else fail('the shapes export lost data it should keep');
+  }
+  for (const [shape, value] of Object.entries({
+    'JSON text': JSON.stringify({ a: [{ accessKey: 'made-up' }] }),
+    'JSON text inside JSON text': JSON.stringify({ a: JSON.stringify({ tokens: 'made-up' }) }),
+    'a flat list': ['name', 'x', 'authKey', 'made-up'],
+  })) {
+    const v = run(REDACTOR, { ok: true, data: { 'zabal:new': value } });
+    if (v.exit !== 0 && !v.stdout.includes('made-up')) ok(`an unlisted private field in ${shape} stops the run`);
+    else fail(`an unlisted private field in ${shape} was published`);
+  }
+
+  // --- 2d. a failed read must not replace a good backup ---
+  const hollow = Object.fromEntries(Object.keys(EXPORT.data).map((k) => [k, null]));
+  if (run(REDACTOR, { ok: true, data: hollow }).exit !== 0) ok('refuses an export whose values are all empty');
+  else fail('accepted an export whose values are all empty');
+  const one = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`zabal:k${i}`, i ? 'v' : null]));
+  if (run(REDACTOR, { ok: true, data: one }).exit === 0) ok('one expired key in forty does not stop the backup');
+  else fail('one expired key stopped the whole backup');
+
   const noStrip = join(tmp, 'nostrip.py');
   writeFileSync(noStrip, readFileSync(REDACTOR, 'utf8').replace(/^DROP_FIELDS = .*$/m, 'DROP_FIELDS = ()'));
   if (run(noStrip, EXPORT).exit !== 0) ok('emptying DROP_FIELDS is caught by the verifier');

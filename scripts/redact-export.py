@@ -17,13 +17,15 @@ WHAT IT REMOVES, AND WHY EACH ONE
 ---------------------------------
   qv:ballots:*            Per-voter ballots. Private by design; the aggregate
                           `qv:tally:*` is kept, so results stay reconstructable.
-  zabal:agent:tok:*       The agent auth TOKEN is the key NAME (written at
+  zabal:agent:*           The agent auth TOKEN is a key NAME or a value (written at
                           api/submissions.mjs:417, authenticated at api/agent.mjs:71).
                           Currently empty, so this is a latent leak rather than a
                           live one - which is exactly why it must be handled before
                           the first agent registers, not after.
   zabal:profile:nonce:*   Short-lived auth nonces.
   zabal:notif:tokens      Push notification tokens.
+  zabal:game:addr         Which handle owns which wallet.
+  zabal:joins             The list of people who signed up.
 
   ...plus every email-shaped string in any remaining value, replaced in place.
   Submission documents carry entrant contact details, so dropping whole keys is
@@ -31,8 +33,8 @@ WHAT IT REMOVES, AND WHY EACH ONE
 
 WHAT THIS COSTS - SAY IT PLAINLY
 --------------------------------
-The committed backup can no longer restore entrant contact details or individual
-ballots. It CAN restore every submission, the tallies, the points board, profiles,
+The committed backup can no longer restore entrant contact details, wallets, sign-ups,
+agent keys, private review notes or individual ballots. It CAN restore every submission, the tallies, the points board, profiles,
 clips, comments and the rest of the keyspace. That is the trade: the public copy
 reconstructs the season, not the people.
 
@@ -53,8 +55,12 @@ import sys
 # Whole keys dropped by prefix. Exact-match keys are listed without a trailing colon.
 DROP_PREFIXES = (
     "qv:ballots:",
-    "zabal:agent:tok:",
+    # Every agent key. `tok:` has the token in its name, `by:` and `byfid:` have it as the value.
+    "zabal:agent:",
     "zabal:profile:nonce:",
+    # Who owns which wallet, and who signed up. The app shows counts and scores, not these lists.
+    "zabal:game:addr",
+    "zabal:joins",
     # Referral attribution. Every one of these keys is a social-graph edge - "this handle
     # brought that submitter" - that neither party published, and the whole point of the
     # Season 2 referral design is that it is INVISIBLE. Committing it to a public repo is the
@@ -77,33 +83,68 @@ DROP_EXACT = ("zabal:notif:tokens",)
 # deliberately narrowing what gets dropped, do it in both places and say why in the commit.
 FORBIDDEN_IN_OUTPUT = (
     "qv:ballots:",
-    "zabal:agent:tok:",
+    "zabal:agent:",
+    "zabal:game:addr",
+    "zabal:joins",
     "zabal:profile:nonce:",
     "zabal:notif:tokens",
     "zabal:ref:",
 )
 
 # Fields removed wherever they appear inside a value. Submissions are committed whole, so
-# dropping keys is not enough. Matched without case, "_" or "-".
-DROP_FIELDS = ("edittoken", "tokenhash")
+# dropping keys is not enough. Matched without case, "_" or "-". `reviewNote` is a private
+# note to one entrant, and a submission's `wallet` is shown to its owner only.
+DROP_FIELDS = ("edittoken", "tokenhash", "reviewnote", "wallet")
 
 # The verifier's own rule, kept apart from DROP_FIELDS for the reason given above: any
 # field whose name says it is a credential fails the run, including ones added later.
-CREDENTIAL_FIELD = re.compile(r"(token|tokenhash|secret|password|nonce|apikey|privatekey)$")
+CREDENTIAL_FIELD = re.compile(
+    r"(tokens?|tokenhash|secrets?|passwords?|passphrase|nonces?|(api|private|access|auth|admin|signing)keys?|credentials?|jwt|bearer)$"
+)
+PRIVATE_FIELD = re.compile(r"^(reviewnote|wallet|walletaddress)$")
 
 
 def plain_name(name):
     return re.sub(r"[_-]", "", str(name)).lower()
 
 
-def credential_fields(value):
-    """Names of non-empty credential fields at any depth."""
+def as_json(value):
+    """The object or list written inside a string, or None. Upstash returns many values this way."""
+    if isinstance(value, str) and value.lstrip()[:1] in ("{", "["):
+        try:
+            inner = json.loads(value)
+        except ValueError:
+            return None
+        return inner if isinstance(inner, (dict, list)) else None
+    return None
+
+
+def looks_like_a_hash(value):
+    """A Redis hash comes back as one flat list: name, value, name, value."""
+    return (
+        len(value) >= 2
+        and len(value) % 2 == 0
+        and all(isinstance(name, str) and name for name in value[::2])
+    )
+
+
+def private_fields(value):
+    """Names of non-empty private fields at any depth, in objects, JSON text and flat hashes."""
+    inner = as_json(value)
+    if inner is not None:
+        return private_fields(inner)
     if isinstance(value, dict):
-        own = {str(k) for k, v in value.items() if v and CREDENTIAL_FIELD.search(plain_name(k))}
-        return own.union(*(credential_fields(v) for v in value.values()))
-    if isinstance(value, list):
-        return set().union(*(credential_fields(v) for v in value))
-    return set()
+        pairs = list(value.items())
+    elif isinstance(value, list):
+        pairs = list(zip(value[::2], value[1::2])) if looks_like_a_hash(value) else []
+    else:
+        return set()
+    named = {
+        str(k) for k, v in pairs
+        if v and (CREDENTIAL_FIELD.search(plain_name(k)) or PRIVATE_FIELD.search(plain_name(k)))
+    }
+    children = value.values() if isinstance(value, dict) else value
+    return named.union(*(private_fields(v) for v in children))
 
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -143,6 +184,12 @@ def redact(doc):
     if not isinstance(data, dict):
         raise SystemExit("export has no data object - refusing to write a backup")
 
+    # A read that failed gives keys with no value, and would replace a good backup with nothing.
+    # One in twenty is allowed, because a short-lived key can expire between the scan and the read.
+    empty = sum(v in (None, "", [], {}) for v in data.values())
+    if empty * 20 > len(data):
+        raise SystemExit("%d of %d values in the export are empty - refusing to write a backup" % (empty, len(data)))
+
     dropped = {}
     kept = {}
     for key, value in data.items():
@@ -164,24 +211,32 @@ def redact(doc):
     refs_dropped = [0]
     fields_dropped = [0]
 
-    def strip_ref(value):
+    def drop(name, value):
+        if name == "ref" and isinstance(value, (str, type(None))):
+            refs_dropped[0] += bool(value)
+            return True
+        if plain_name(name) in DROP_FIELDS:
+            fields_dropped[0] += 1
+            return True
+        return False
+
+    def strip(value):
+        inner = as_json(value)
+        if inner is not None:
+            clean = strip(inner)
+            # Rewritten only when something was taken out, so other values keep their exact text.
+            return value if clean == inner else json.dumps(clean, ensure_ascii=False, separators=(",", ":"))
         if isinstance(value, dict):
-            out = {}
-            for k, v in value.items():
-                if k == "ref" and isinstance(v, (str, type(None))):
-                    if v:
-                        refs_dropped[0] += 1
-                    continue
-                if plain_name(k) in DROP_FIELDS:
-                    fields_dropped[0] += 1
-                    continue
-                out[k] = strip_ref(v)
-            return out
+            return {k: strip(v) for k, v in value.items() if not drop(k, v)}
         if isinstance(value, list):
-            return [strip_ref(v) for v in value]
+            if looks_like_a_hash(value):
+                pairs = zip(value[::2], value[1::2])
+                return [x for k, v in pairs if not drop(k, v)
+                        for x in (strip(k), strip(v))]
+            return [strip(v) for v in value]
         return value
 
-    kept = {k: strip_ref(v) for k, v in kept.items()}
+    kept = {k: strip(v) for k, v in kept.items()}
 
     out = dict(doc)
     out["data"] = kept
@@ -229,9 +284,9 @@ def main():
                 "This repo is PUBLIC - refusing to write the backup." % (key, hit)
             )
 
-    named = sorted(credential_fields(out["data"]))
+    named = sorted(private_fields(out["data"]))
     if named:
-        raise SystemExit("redaction failed: credential field(s) survived: %s" % ", ".join(named))
+        raise SystemExit("redaction failed: private field(s) survived: %s" % ", ".join(named))
 
     with open(sys.argv[2], "w") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)

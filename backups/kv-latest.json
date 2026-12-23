@@ -1,5 +1,5 @@
 {
- "count": 64,
+ "count": 62,
  "data": {
   "qv:tally:artist": [
    "19",
@@ -138,18 +138,6 @@
    "mqdz6tcg-f5k",
    "{\"fid\":19640,\"username\":\"zaal\",\"pfp\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/f9277373-2f85-411b-5d94-d8e11a43de00/original\",\"text\":\"test 2\",\"ts\":1781453115664}"
   ],
-  "zabal:game:addr": [
-   "mdsohel1233",
-   "0x9a1c7b19b7a0d0781d8b76a04a84bc74adf0f909",
-   "subgeode",
-   "0xed33c776ae9c3f8b5dc235bba8509eafa47e9c94",
-   "zaal",
-   "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
-   "basement5k",
-   "0x6a666fc95b2904b61c182982c41c9dfb78bc7adc",
-   "dario1234",
-   "0x04c1c7a0e0264a1300d3bde17659c51997866a52"
-  ],
   "zabal:game:all:zao2048": [
    "zaal",
    "204",
@@ -165,7 +153,7 @@
   ],
   "zabal:intake:items": [
    "ghostmintops:poidh",
-   "{\"id\":\"ghostmintops:poidh\",\"source\":\"poidh\",\"builder\":{\"handle\":\"ghostmintops\",\"fid\":1477142,\"wallet\":null},\"project\":\"poidh\",\"url\":\"https://poidh.xyz/base/bounty/1249\",\"repo\":null,\"note\":\"I just submitted a claim on @zaal's poidh bounty ZABAL Gamez Open Pot \ud83d\udcf8\",\"castHash\":\"0x9bf70d9f586f054198468ce9244dc72bad636e56\",\"ts\":1782958724567}"
+   "{\"id\":\"ghostmintops:poidh\",\"source\":\"poidh\",\"builder\":{\"handle\":\"ghostmintops\",\"fid\":1477142},\"project\":\"poidh\",\"url\":\"https://poidh.xyz/base/bounty/1249\",\"repo\":null,\"note\":\"I just submitted a claim on @zaal's poidh bounty ZABAL Gamez Open Pot \ud83d\udcf8\",\"castHash\":\"0x9bf70d9f586f054198468ce9244dc72bad636e56\",\"ts\":1782958724567}"
   ],
   "zabal:intake:poidh:seen": [
    "0x1f02ece4180c862776f9783ebb9a77440fd36c26",
@@ -173,130 +161,6 @@
    "0x96ae587b13bce348baba32cdd171b378ce102c60",
    "0x9bf70d9f586f054198468ce9244dc72bad636e56",
    "0xdd5926067007d112f02d9e767e7f05c27eb0956c"
-  ],
-  "zabal:joins": [
-   "552403",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"madett\",\"ts\":1780313219211}",
-   "1144980",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"mailmarzuki\",\"ts\":1780569123038}",
-   "2845927",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"jacob525\",\"ts\":1780361115210}",
-   "549051",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"hoaiz\",\"ts\":1781310228943}",
-   "963086",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"acidez\",\"ts\":1781260381106}",
-   "1538246",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"crazybowbot\",\"ts\":1785643674373}",
-   "1025147",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"darkragelight.eth\",\"ts\":1781290714126}",
-   "1429095",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"krish123\",\"ts\":1781901438010}",
-   "262334",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"gameplay\",\"ts\":1780288981491}",
-   "314353",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"hanma\",\"ts\":1780268272084}",
-   "478925",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"suraj6886\",\"ts\":1780284421391}",
-   "1235321",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"soranacode\",\"ts\":1780279371852}",
-   "1610472",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"connor200\",\"ts\":1780340951931}",
-   "189052",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"kpx\",\"ts\":1781272512321}",
-   "328875",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"0xcemycon\",\"ts\":1780267933811}",
-   "1017205",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"coolhat\",\"ts\":1780265092990}",
-   "1168481",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"vib3trib3\",\"ts\":1781431746727}",
-   "1373798",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"simplesnow12\",\"ts\":1781080523297}",
-   "1454149",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"cryptosovereign\",\"ts\":1781118490892}",
-   "19640",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"zaal\",\"ts\":1781205711820}",
-   "308764",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"sunrakuro\",\"ts\":1780310476021}",
-   "1117360",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"shifat007\",\"ts\":1780288863256}",
-   "279172",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"arash21\",\"ts\":1780273323923}",
-   "814016",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"thethemitz\",\"ts\":1780404262610}",
-   "1119246",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":\"builder\",\"source\":null,\"username\":\"pascaline\",\"ts\":1783940095416}",
-   "1153899",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"ua1barber\",\"ts\":1783883146572}",
-   "254606",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"baros\",\"ts\":1780309856908}",
-   "518127",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"hunainashiekh\",\"ts\":1787673462326}",
-   "262405",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"am92\",\"ts\":1780428801034}",
-   "508591",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"denzooo\",\"ts\":1781119530632}",
-   "1077035",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"blueman21\",\"ts\":1780274307724}",
-   "1406676",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"ts\":1780279499654}",
-   "212672",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"goldenpipz\",\"ts\":1780304504589}",
-   "404703",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"jawarpe\",\"ts\":1782677763717}",
-   "1076010",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"kamal98\",\"ts\":1781630175653}",
-   "395346",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"lambchop\",\"ts\":1780438808407}",
-   "635889",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"eth3\",\"ts\":1787556907622}",
-   "1477142",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"ghostmintops\",\"ts\":1783197446038}",
-   "3337884",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"alex23rh\",\"ts\":1782556766365}",
-   "1108517",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"spartanscsi\",\"ts\":1780405864334}",
-   "2747333",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"purpleaudicy\",\"ts\":1783411884569}",
-   "1060219",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"fid:1060219\",\"ts\":1783457403688}",
-   "11769",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"1000\",\"ts\":1780277590763}",
-   "892902",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"liadavid\",\"ts\":1783645210560}",
-   "1163095",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"alirezaemc\",\"ts\":1780274683090}",
-   "364831",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"fellenz\",\"ts\":1781206774864}",
-   "408378",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"0x6l6l6\",\"ts\":1780274311966}",
-   "436323",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"emparam\",\"ts\":1780273272806}",
-   "979129",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"clankvip\",\"ts\":1780376442112}",
-   "1026676",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"herdi19\",\"ts\":1780299692518}",
-   "1036860",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"fid:1036860\",\"ts\":1781348868894}",
-   "1099382",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"ch1m3z13\",\"ts\":1783811818771}",
-   "1104991",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"dee-13\",\"ts\":1780265233327}",
-   "2143469",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":\"artist\",\"username\":\"thatdudehawaii\",\"ts\":1780266885422}",
-   "516505",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":\"creator\",\"source\":null,\"username\":\"mfa\",\"ts\":1785676441647}",
-   "1104918",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"drdeeks\",\"ts\":1780337464979}",
-   "302424",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"ombray\",\"ts\":1783768859514}",
-   "526510",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"mariabazooka\",\"ts\":1780346844441}",
-   "917347",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"hdvrod.base.eth\",\"ts\":1782396224041}",
-   "310405",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"source\":null,\"username\":\"nfc\",\"ts\":1785438536552}",
-   "422599",
-   "{\"door\":\"workshops\",\"note\":\"\",\"track\":null,\"username\":\"parrii\",\"ts\":1780274252239}"
   ],
   "zabal:live:notif-seq": 17,
   "zabal:present:2026-12-22": [
@@ -497,8 +361,7 @@
    "promptId": "wip-test",
    "publishedTs": 1783173262573,
    "status": "pending",
-   "ts": 1783173262073,
-   "wallet": null
+   "ts": 1783173262073
   },
   "zabal:sub:v1:10": {
    "answer": "I created a song using Suno,and Ableton. I was once an artist that was anti ai when I found these tools I found the fun in creating again. So this is a song titled the call out I wrote the lyrics recorded my vocals into Suno,and that was the moment I became a hybrid artist",
@@ -528,8 +391,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785184357452,
-   "updatedTs": 1785184357452,
-   "wallet": null
+   "updatedTs": 1785184357452
   },
   "zabal:sub:v1:11": {
    "answer": "A neon-themed Tetris game built as a Farcaster Mini App. Every game costs 0.1 USDC, charged directly from the player's Farcaster (Base) wallet. Includes unlockable skins, wagered 1v1 duels, and a live leaderboard. Looking to add tournaments and more features.",
@@ -559,8 +421,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785195744881,
-   "updatedTs": 1785195744881,
-   "wallet": null
+   "updatedTs": 1785195744881
   },
   "zabal:sub:v1:12": {
    "answer": "A service for commons to fundraise without debt and keep their resources out of the market forever",
@@ -587,14 +448,12 @@
    "project": "El Charro",
    "promptId": "project",
    "publishedTs": 1785230528026,
-   "reviewNote": null,
    "source": "web",
    "sourceEventId": null,
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785230494710,
-   "updatedTs": 1785230528026,
-   "wallet": null
+   "updatedTs": 1785230528026
   },
   "zabal:sub:v1:13": {
    "answer": "Savings circles on the blockchain: save and get interest free loans with people you trust",
@@ -624,8 +483,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785230824364,
-   "updatedTs": 1785230824364,
-   "wallet": null
+   "updatedTs": 1785230824364
   },
   "zabal:sub:v1:14": {
    "answer": "A WEB3 Onboarding app that helps musicians learn about Onchain opportunities and the advantages they come with..",
@@ -655,8 +513,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785248958496,
-   "updatedTs": 1785248958496,
-   "wallet": null
+   "updatedTs": 1785248958496
   },
   "zabal:sub:v1:15": {
    "answer": "A dashboard that reads an artist's Respect (Optimism), Empire Builder rank (Base), and WaveWarZ battle record (Solana) and shows it all in one place.  We combine three separate ecosystems that don't talk to each other anywhere else. WaveWarZ's dashboard only knows about WaveWarZ. It has no idea what your Respect balance is (that's Optimism) or your Empire Builder rank. Nobody today can see \"this artist's full standing across everything ZAO\" in one place \u2014 not even ZAO's own team, as far as the public docs show.\nA WaveWarZ profile page is a live webpage WaveWarZ controls. If it goes down, changes its numbers, or the artist wants to prove their standing to someone who's never heard of WaveWarZ (a festival booker, a label, a sponsor), that person has to trust a website they don't know. An EAS attestation is a permanent, independently-verifiable record on a public blockchain \u2014 it exists whether or not wavewarz.info is online in six months, and anyone can check it against zero platform. Sign in with Farcaster or connect a wallet directly. Mint a permanent, verifiable EAS attestation of your standing on Base - something to show a festival, sponsor, or label without needing them to trust a screenshot. Bridges an artist's Base and Solana wallets automatically via their Farcaster verified addresses, so one person's full ZAO footprint shows up in one view.",
@@ -686,8 +543,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785411977111,
-   "updatedTs": 1785411977111,
-   "wallet": null
+   "updatedTs": 1785411977111
   },
   "zabal:sub:v1:16": {
    "answer": "A manga-style series about five art school friends who turn their talent for forgery into an underground operation, blurring the line between genius and crime, one masterpiece at a time.",
@@ -717,8 +573,7 @@
    "sourceMessageId": null,
    "status": "draft",
    "ts": 1785561561991,
-   "updatedTs": 1785561561991,
-   "wallet": null
+   "updatedTs": 1785561561991
   },
   "zabal:sub:v1:17": {
    "answer": "ColorZAO is an interactive discovery platform where users paint grayscale canvases to reveal independent artworks, creative projects, workshops, and ecosystem facts. Instead of scrolling through lists, users uncover creators through play, leave meaningful critiques, and help surface great work. Our long-term vision is to become the discovery layer for independent artists, where people can discover, support, and collect art, music, and other creative works from creators around the world.",
@@ -748,8 +603,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785594260559,
-   "updatedTs": 1785594260559,
-   "wallet": null
+   "updatedTs": 1785594260559
   },
   "zabal:sub:v1:18": {
    "answer": "HOOD IS ONLINE DIGITAL MARKET FOR EVERYONE AI AND HUMAN.",
@@ -779,8 +633,7 @@
    "sourceMessageId": null,
    "status": "draft",
    "ts": 1785600509818,
-   "updatedTs": 1785600509818,
-   "wallet": null
+   "updatedTs": 1785600509818
   },
   "zabal:sub:v1:19": {
    "answer": "I made a video were i was teaching artist how to blend all genres and be versatile in every beat Successfully",
@@ -810,8 +663,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785678204481,
-   "updatedTs": 1785678204481,
-   "wallet": null
+   "updatedTs": 1785678204481
   },
   "zabal:sub:v1:2": {
    "answer": "Built and shipped the ZABAL Gamez July growth machine on zaodevz/zabalgames: the 8-game arcade with monthly leaderboards + beat-my-spot casts, the WIP-draft submission system with public comment threads, the wins wall (any self-defined H1 win), the /start onboarding path, invisible baked-in referrals, per-builder season cards, the live 200-builder goal bar, and a GitHub-bio identity proof. Directed the design; the code is public and every piece is a submission others can build on. Proof: the merged PRs #491-#526 on github.com/zaodevz/zabalgames.",
@@ -827,8 +679,7 @@
    "pfp": null,
    "promptId": "build",
    "status": "pending",
-   "ts": 1783269918888,
-   "wallet": null
+   "ts": 1783269918888
   },
   "zabal:sub:v1:20": {
    "answer": "sentra is a art/nft market place for artists and everyone the main goal that makes us build the app is to give art a place to put their work for auction if they don't want it to be like Norma nft currently the app still under development but users can view the demo and see so they can give us a feedback.",
@@ -858,8 +709,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1786280161534,
-   "updatedTs": 1786280161534,
-   "wallet": null
+   "updatedTs": 1786280161534
   },
   "zabal:sub:v1:21": {
    "answer": "\u0e40\u0e25\u0e48\u0e19\u0e40\u0e01\u0e21",
@@ -889,8 +739,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1786777055090,
-   "updatedTs": 1786777055090,
-   "wallet": null
+   "updatedTs": 1786777055090
   },
   "zabal:sub:v1:22": {
    "answer": "A media-led social entertainment community for games, anime, crafts, and electronics fans. Share Lore. Make More.",
@@ -920,8 +769,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1789446573867,
-   "updatedTs": 1789446573867,
-   "wallet": null
+   "updatedTs": 1789446573867
   },
   "zabal:sub:v1:23": {
    "answer": "DACH freelancer PDF tools: create quote and invoice PDFs in the browser. Bundle for $20 via PayPal: https://paypal.me/NathanStieger/20USD. Revenue $0; no fake traction. Demos: https://offertly.vercel.app and https://rechnungly.vercel.app/.",
@@ -951,8 +799,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1790589630195,
-   "updatedTs": 1790589630195,
-   "wallet": null
+   "updatedTs": 1790589630195
   },
   "zabal:sub:v1:24": {
    "answer": "MangaTranslate translates manga and webtoon images with AI and fills original speech bubbles with translated text. It provides an enterprise translation reader, batch translation, online editor, and API for studios.",
@@ -982,8 +829,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1790851194208,
-   "updatedTs": 1790851194208,
-   "wallet": null
+   "updatedTs": 1790851194208
   },
   "zabal:sub:v1:25": {
    "answer": "EffectCraft is an open-source motion graphics and VFX compositor written in pure Rust. Compositions, layers, keyframes with a graph editor, 259 effects, JavaScript expressions, 3D cameras and lights with soft shadows, and a render queue that exports H.264/ProRes with alpha, image sequences, GIF",
@@ -1013,8 +859,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1793069557671,
-   "updatedTs": 1793069557671,
-   "wallet": null
+   "updatedTs": 1793069557671
   },
   "zabal:sub:v1:26": {
    "answer": "EffectCraft is an open-source motion graphics and VFX compositor written in pure Rust. Compositions, layers, keyframes with a graph editor, 259 effects, JavaScript expressions, 3D cameras and lights with soft shadows, and a render queue that exports H.264/ProRes with alpha, image sequences, GIF",
@@ -1044,8 +889,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1793069642604,
-   "updatedTs": 1793069642604,
-   "wallet": null
+   "updatedTs": 1793069642604
   },
   "zabal:sub:v1:27": {
    "answer": "A read-only contract checker for Robinhood Chain (chain ID 4663). Enter a contract address to inspect on-chain token facts and compare it with the official BULLY contract. The rule-based tool reports unavailable reads as unknown. It does not trade, connect to a wallet, give investment advice, or provide an audit or safety verdict.",
@@ -1075,8 +919,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1794841304378,
-   "updatedTs": 1794841304378,
-   "wallet": null
+   "updatedTs": 1794841304378
   },
   "zabal:sub:v1:28": {
    "answer": "Find the best GTM APIs. We benchmark all the GTM APIs and we put the results on our website.",
@@ -1106,8 +949,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1794891678229,
-   "updatedTs": 1794891678229,
-   "wallet": null
+   "updatedTs": 1794891678229
   },
   "zabal:sub:v1:29": {
    "answer": "Canvas64 is a live wall of 64 wallet-controlled profiles on Base. A creator can inspect current prices, buy out a cell with their own Base USDC and ETH gas, then set a photo, name and supported links. Another buyer can later replace that profile through the published buyout rules. We are looking for creator feedback on a short read-only walkthrough and the value of this profile format. This is not an impression package: no traffic, audience or future resale is promised. Public inspection needs no wallet. Profile editing requires the owning EOA signature; smart-account signatures are unsupported. Independent contract audit is planned, not completed. Platform source is private; only the optional agent instructions carry MIT-0. This is an ongoing project submission, not an entry to the completed Season 1 competition.",
@@ -1137,8 +979,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1796059422893,
-   "updatedTs": 1796059422893,
-   "wallet": null
+   "updatedTs": 1796059422893
   },
   "zabal:sub:v1:3": {
    "answer": "GundariuM is an NFT trading card and battle game built on base network. using AI generation and 8 trait catagories you can random roll 69 Million possible mech combinations called Gundar-Frames. these Gundar-Frames assigned powers and abilities to use in the arena(currently in demo until the 3D graphics engine is complete) or the battle campaign (currently being writen) see the summery and home page at https://gundarium.xyz and read the whitepaper for full roadmap at https://gundarium.xyz/GundariuMwhitepaper.pdf you can find the github from PyroFire Labs at https://github.com/PyroFire-Labs/GundariuM and you can buy and stake the token which is intended for cosmetic upgrades and damage upgrades at https://streme.fun/token/0x271b01cc11032a4e23f0200f8f57eb45176ab491",
@@ -1169,8 +1010,7 @@
    "sourceMessageId": null,
    "status": "draft",
    "ts": 1784862501183,
-   "updatedTs": 1784862634963,
-   "wallet": null
+   "updatedTs": 1784862634963
   },
   "zabal:sub:v1:30": {
    "answer": "A browser tool for exploring campaign and product imagery before committing to production. Start with a text brief to draft a new composition, or upload a reference photo and describe the change you want. Shop owners can compare settings for catalog photos, designers can test lighting or framing for a client brief, and creators can plan thumbnail or social graphics. A sign-in and credits are required for generation. Review any generated image for accuracy before using it as a final asset.",
@@ -1200,8 +1040,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1796991709496,
-   "updatedTs": 1796991709496,
-   "wallet": null
+   "updatedTs": 1796991709496
   },
   "zabal:sub:v1:31": {
    "answer": "We built a free games space for adults (18+) who want to share a puzzle or play at their own pace. Send a friend a picture to piece back together, step into a theater mystery, or sit down at a card table. The public tour lets you see the rooms before deciding where to begin. Playing requires a free account. No payment or credit card is needed.",
@@ -1231,8 +1070,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1798011848351,
-   "updatedTs": 1798011848351,
-   "wallet": null
+   "updatedTs": 1798011848351
   },
   "zabal:sub:v1:4": {
    "answer": "i created an app that makes onboarding onto web3 simple,i did this because in my country Zambia,the people are skeptical about the blockchain and have negative ideas towards it or scams and so i built this gateway to onboard artists from my country and also globally for anyone who has little to no understanding of web3,crypto etc.",
@@ -1263,8 +1101,7 @@
    "sourceMessageId": null,
    "status": "pending",
    "ts": 1784909644589,
-   "updatedTs": 1784909898390,
-   "wallet": null
+   "updatedTs": 1784909898390
   },
   "zabal:sub:v1:5": {
    "answer": "[QA TEST - please delete] A short pixel-art animation loop made for the ZABAL Gamez test pass, checking the submit flow end to end. EDITED via Test 5 status page.",
@@ -1295,8 +1132,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1784997250081,
-   "updatedTs": 1784998264772,
-   "wallet": null
+   "updatedTs": 1784998264772
   },
   "zabal:sub:v1:6": {
    "answer": "[QA TEST - please delete] A short written piece made for the ZABAL Gamez test pass, checking the Creator track appears correctly on vote.",
@@ -1326,8 +1162,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1784997983762,
-   "updatedTs": 1784997983762,
-   "wallet": null
+   "updatedTs": 1784997983762
   },
   "zabal:sub:v1:7": {
    "answer": "A visual add for Zabal Gamez",
@@ -1357,8 +1192,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785004607839,
-   "updatedTs": 1785004607839,
-   "wallet": null
+   "updatedTs": 1785004607839
   },
   "zabal:sub:v1:8": {
    "answer": "TayDex is a creator-first, non-custodial prediction market on Base using USDC. Anyone can inspect three active sourced markets now; eligible 18+ users can sign in, read the auditable rule, deadline and source, then review a $1 quote. It is early: 0 verified independent traders. We built a creator format that turns one falsifiable question into a rule plus a polished vertical short. No token, giveaway, fake volume or traction claim. Trading can lose the full amount.",
@@ -1388,8 +1222,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785052079320,
-   "updatedTs": 1785052079320,
-   "wallet": null
+   "updatedTs": 1785052079320
   },
   "zabal:sub:v1:9": {
    "answer": "I created a song about ZABAL Gamez using Suno and Ableton. I wrote the lyrics, recorded my vocals into Suno, shaped the final sound in Ableton, and brought the vision to life.\n\nThen I took the finished track to ChatGPT and Grok, where I turned the song into a complete cinematic music video. Using storytelling through AI-generated visuals, every step pushed the creative process further.\n\nThat was the moment I realized I'm not replacing creativity with AI, I'm amplifying it. I'm a hybrid artist, using technology to turn ideas into experiences.",
@@ -1419,8 +1252,7 @@
    "sourceMessageId": null,
    "status": "approved",
    "ts": 1785184351533,
-   "updatedTs": 1785184351533,
-   "wallet": null
+   "updatedTs": 1785184351533
   },
   "zabal:subs:approved": [
    "5",
@@ -1611,11 +1443,13 @@
  "prefix": null,
  "redacted": {
   "emails_redacted": 22,
-  "fields_stripped": 30,
+  "fields_stripped": 63,
   "keys_dropped": {
-   "qv:ballots:": 3
+   "qv:ballots:": 3,
+   "zabal:game:addr": 1,
+   "zabal:joins": 1
   },
-  "keys_kept": 64,
+  "keys_kept": 62,
   "note": "This repository is public. Per-voter ballots, auth tokens/nonces and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
   "referrals_stripped": 0
  },
