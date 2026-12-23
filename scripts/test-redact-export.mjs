@@ -49,7 +49,7 @@ const EXPORT = {
     'zabal:sub:v1:98': { handle: 'nested', fields: { contact: 'deep.person@yahoo.co.uk', edit_token: 'owner-token-2' } },
     'zabal:subs:recent': ['99', '1', '98', '2'],                   // must survive intact
     'zabal:points:tally': { someone: 12 },                         // must survive intact
-    'zabal:contact:role': 'reach us at info@thezao.com',            // allowlisted, must survive
+    'zabal:contact:role': 'reach us at info@thezao.com',            // our own addresses go too
     'zabal:ref:submitters:zaal': ['11', '12'],                     // social-graph edge, must go
     'zabal:ref:by': { '19640': 'zaal' },                            // ditto
     'zabal:sub:v1:97': { handle: 'referred', ref: 'zaal', project: 'A referred project' },
@@ -88,15 +88,14 @@ try {
     if (leakedVals.length) fail(`secret value(s) still present in the output: ${leakedVals.join(', ')}`);
     else ok('no dropped key\'s value survives anywhere in the blob');
 
-    // Emails: non-allowlisted scrubbed, including one nested two levels deep.
+    // Emails: every one scrubbed, including one nested two levels deep.
     for (const addr of ['entrant@gmail.com', 'deep.person@yahoo.co.uk']) {
       if (blob.includes(addr)) fail(`entrant email survived: ${addr}`);
     }
     if (!blob.includes('entrant@gmail.com') && !blob.includes('deep.person@yahoo.co.uk')) {
       ok('entrant emails scrubbed, including one nested inside fields{}');
     }
-    if (blob.includes('info@thezao.com')) ok('allowlisted role address preserved');
-    else fail('allowlisted info@thezao.com was scrubbed - the allowlist is not working');
+    if (/@/.test(blob)) fail('an email address survived'); else ok('no email address is kept, whoever owns it');
 
     // Non-private data must be untouched: a redactor that eats the season is not a fix.
     if (JSON.stringify(r.out.data['zabal:subs:recent']) === JSON.stringify(['99', '1', '98', '2'])) ok('submission index passed through unchanged');
@@ -115,8 +114,8 @@ try {
     if (r.out.data['zabal:sub:v1:97']?.project === 'A referred project') ok('the referred submission itself survives, minus its ref');
     else fail('stripping ref damaged the submission');
 
-    if (r.out.redacted?.emails_redacted === 2) ok('reports 2 emails redacted, matching what was planted');
-    else fail(`emails_redacted = ${r.out.redacted?.emails_redacted}, expected 2`);
+    if (r.out.redacted?.emails_redacted === 3) ok('reports 3 emails redacted, matching what was planted');
+    else fail(`emails_redacted = ${r.out.redacted?.emails_redacted}, expected 3`);
   }
 
   // --- 2. a missing data object must refuse, not write an empty backup ---
@@ -237,6 +236,24 @@ try {
     else fail(`a wallet left in ${where} was published`);
   }
 
+  const named = run(REDACTOR, { ok: true, data: { [`zabal:x:my wallet ${hex(3)}`]: 'v', 'zabal:y': { [`see https://example.com/${hex(4)}`]: 1 } } });
+  if (named.exit === 0 && ![3, 4].some((n) => JSON.stringify(named.out.data).includes(hex(n)))) ok('a wallet in a name with a space or a link is masked');
+  else fail('a wallet in a name with a space or a link survived');
+  if (run(noMask, { ok: true, data: { [`zabal:x:my wallet ${hex(3)}`]: 'v' } }).exit !== 0) ok('a wallet left in a name with a space stops the run');
+  else fail('a wallet left in a name with a space was published');
+  const two = { 'zabal:c:one.person@example.org': 'a', 'zabal:c:two.person@example.org': 'b' };
+  const apart = run(REDACTOR, { ok: true, data: two });
+  if (apart.exit === 0 && Object.keys(apart.out.data).length === 2 && !JSON.stringify(apart.out.data).includes('@')) ok('two emails in key names are masked and stay two records');
+  else fail('two email keys were merged, kept or refused');
+  const noScrub = join(tmp, 'noscrub.py');
+  writeFileSync(noScrub, readFileSync(REDACTOR, 'utf8').replace(/^EMAIL_PLACEHOLDER = .*$/m, `EMAIL_PLACEHOLDER = "${EXPORT.data['zabal:contact:role'].split(' ').pop()}"`));
+  if (run(noScrub, { ok: true, data: { 'zabal:contact:role': EXPORT.data['zabal:contact:role'] } }).exit !== 0) ok('one of our own addresses left in the output stops the run');
+  else fail('one of our own addresses was published');
+  const oneName = join(tmp, 'onename.py');
+  writeFileSync(oneName, readFileSync(REDACTOR, 'utf8').replace(/^EMAIL_PLACEHOLDER = .*$/m, 'EMAIL_PLACEHOLDER = "[redacted-email]"'));
+  if (run(oneName, { ok: true, data: two }).exit !== 0) ok('two names that become one stop the run');
+  else fail('two records were merged without a word');
+
   // --- 2d. a failed read must not replace a good backup ---
   const hollow = Object.fromEntries(Object.keys(EXPORT.data).map((k) => [k, null]));
   if (run(REDACTOR, { ok: true, data: hollow }).exit !== 0) ok('refuses an export whose values are all empty');
@@ -257,10 +274,10 @@ try {
   let src = readFileSync(gutted, 'utf8');
   src = src.replace(/^DROP_PREFIXES = \([\s\S]*?\)$/m, 'DROP_PREFIXES = ()')
            .replace(/^DROP_EXACT = .*$/m, 'DROP_EXACT = ()')
-           .replace(/^EMAIL_PLACEHOLDER = .*$/m, 'EMAIL_PLACEHOLDER = "[redacted-email]"\nALLOWED_EMAILS_OVERRIDE = None');
+           .replace(/^EMAIL_PLACEHOLDER = .*$/m, 'EMAIL_PLACEHOLDER = "[redacted-email]"');
   // Neuter the scrubber itself, so it returns values untouched.
-  src = src.replace(/def scrub_emails\(value, counter\):\n    """[^"]*"""/,
-    'def scrub_emails(value, counter):\n    """gutted for the test"""\n    return value');
+  src = src.replace(/def scrub_emails\(value, counter, numbers\):\n    """[^"]*"""/,
+    'def scrub_emails(value, counter, numbers):\n    """gutted for the test"""\n    return value');
   writeFileSync(gutted, src);
   const g = run(gutted, EXPORT);
   if (g.exit !== 0) ok('a gutted redactor is caught - it exits non-zero instead of leaking');

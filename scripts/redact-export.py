@@ -219,11 +219,14 @@ def private_fields_in_export(data):
     return found
 
 
+def name_holds_wallet(text):
+    """The verifier's own test for a key or field name: an address anywhere in it."""
+    return any(len(run) == 42 for run in re.findall(r"0x[0-9a-f]+", text.lower()))
+
+
 def holds_wallet(text):
-    """The verifier's own test: an address that is the whole text or part of an id, not of a sentence or a link."""
-    words = text.split()
-    return len(words) == 1 and "://" not in text and any(
-        len(run) == 42 for run in re.findall(r"0x[0-9a-f]+", words[0].lower()))
+    """The same for a value, where an address in a sentence or a link may stay."""
+    return len(text.split()) == 1 and "://" not in text and name_holds_wallet(text)
 
 
 def wallets_left(value, name=None):
@@ -236,39 +239,35 @@ def wallets_left(value, name=None):
     if isinstance(value, list):
         return sum(wallets_left(v) for v in value)
     if isinstance(value, dict):
-        return sum(holds_wallet(str(k)) + wallets_left(v, k) for k, v in value.items())
+        return sum(name_holds_wallet(str(k)) + wallets_left(v, k) for k, v in value.items())
     return 0
 
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-EMAIL_PLACEHOLDER = "[redacted-email]"
-
-# Public ZAO role addresses may stay - they are already published everywhere.
-# Mirrors the allowlist in .claude/rules/pii-hygiene.md in the ZAOOS repo.
-ALLOWED_EMAILS = {
-    "zaal@thezao.com",
-    "zaalp99@gmail.com",
-    "zaal@bettercallzaal.com",
-    "zoe-zao@agentmail.to",
-    "hello@thezao.com",
-    "support@thezao.com",
-    "info@thezao.com",
-}
+EMAIL_PLACEHOLDER = "[redacted-email-%d]"
 
 
-def scrub_emails(value, counter):
-    """Replace non-allowlisted email addresses anywhere inside a value."""
+
+def renamed(pairs):
+    """A dict from masked names. Two names that became one would lose a record without a word, so that stops the run."""
+    pairs = list(pairs)
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise SystemExit("redaction failed: two names became the same after masking - refusing to write a backup")
+    return out
+
+
+def scrub_emails(value, counter, numbers):
+    """Replace every email address anywhere inside a value. Each one gets its own number."""
     if isinstance(value, str):
         def sub(m):
-            if m.group(0).lower() in ALLOWED_EMAILS:
-                return m.group(0)
             counter[0] += 1
-            return EMAIL_PLACEHOLDER
+            return EMAIL_PLACEHOLDER.replace("%d", str(numbers.setdefault(m.group(0).lower(), len(numbers) + 1)))
         return EMAIL_RE.sub(sub, value)
     if isinstance(value, list):
-        return [scrub_emails(v, counter) for v in value]
+        return [scrub_emails(v, counter, numbers) for v in value]
     if isinstance(value, dict):
-        return {scrub_emails(k, counter): scrub_emails(v, counter) for k, v in value.items()}
+        return renamed((scrub_emails(k, counter, numbers), scrub_emails(v, counter, numbers)) for k, v in value.items())
     return value
 
 
@@ -297,7 +296,7 @@ def redact(doc):
         kept[key] = value
 
     counter = [0]
-    kept = {scrub_emails(k, counter): scrub_emails(v, counter) for k, v in kept.items()}
+    kept = scrub_emails(kept, counter, {})
 
     # Dropping whole keys is not enough: the referrer handle rides INSIDE each submission
     # value as `ref`, and submissions are committed whole. Strip the field wherever it
@@ -320,8 +319,8 @@ def redact(doc):
             return True
         return False
 
-    def mask(text):
-        if len(text.split()) != 1 or "://" in text:
+    def mask(text, is_name=False):
+        if not is_name and (len(text.split()) != 1 or "://" in text):
             return text
 
         def number(match):
@@ -338,7 +337,7 @@ def redact(doc):
         if isinstance(value, str):
             return value if name == CAST_HASH_FIELD else mask(value)
         if isinstance(value, dict):
-            return {mask(str(k)): strip(v, k) for k, v in value.items() if not drop(k, v, name == "fields")}
+            return renamed((mask(str(k), True), strip(v, k)) for k, v in value.items() if not drop(k, v, name == "fields"))
         if isinstance(value, list):
             return [strip(v) for v in value]
         return value
@@ -348,10 +347,10 @@ def redact(doc):
             return value
         if is_record_list(key, value):
             pairs = zip(value[::2], value[1::2])
-            return [x for k, v in pairs if not drop(k, v) for x in (mask(k), strip(v, k))]
+            return [x for k, v in pairs if not drop(k, v) for x in (mask(k, True), strip(v, k))]
         return strip(value)
 
-    kept = {mask(k): strip_key(k, v) for k, v in kept.items()}
+    kept = renamed((mask(k, True), strip_key(k, v)) for k, v in kept.items())
 
     out = dict(doc)
     out["data"] = kept
@@ -384,10 +383,10 @@ def main():
     # Prove the redaction actually worked rather than trusting that it did. A
     # scrubber that quietly no-ops is the failure this whole change is about.
     blob = json.dumps(out["data"])
-    leaked = {a for a in EMAIL_RE.findall(blob) if a.lower() not in ALLOWED_EMAILS}
+    leaked = set(EMAIL_RE.findall(blob))
     if leaked:
         raise SystemExit(
-            "redaction failed: %d non-allowlisted address(es) survived" % len(leaked)
+            "redaction failed: %d email address(es) survived" % len(leaked)
         )
     # Checked against FORBIDDEN_IN_OUTPUT, never against DROP_PREFIXES/DROP_EXACT - see the
     # comment on that constant. A verifier that shares a list with the thing it verifies
@@ -402,7 +401,8 @@ def main():
             )
 
     wallets = sum(wallets_left(v) for k, v in out["data"].items() if k not in CAST_HASH_KEYS)
-    wallets += sum(holds_wallet(k) for k in out["data"])
+    wallets += sum(name_holds_wallet(k) for k in out["data"])
+    wallets += sum(name_holds_wallet(str(n)) for k, v in out["data"].items() if is_record_list(k, v) for n in v[::2])
     if wallets:
         raise SystemExit("redaction failed: %d wallet address(es) survived" % wallets)
 
