@@ -49,7 +49,7 @@ const EXPORT = {
     'zabal:sub:v1:98': { handle: 'nested', fields: { contact: 'deep.person@yahoo.co.uk', edit_token: 'owner-token-2' } },
     'zabal:subs:recent': ['99', '1', '98', '2'],                   // must survive intact
     'zabal:points:tally': { someone: 12 },                         // must survive intact
-    'zabal:contact:role': 'reach us at info@thezao.com',            // allowlisted, must survive
+    'zabal:contact:role': 'reach us at info@thezao.com',            // our own addresses go too
     'zabal:ref:submitters:zaal': ['11', '12'],                     // social-graph edge, must go
     'zabal:ref:by': { '19640': 'zaal' },                            // ditto
     'zabal:sub:v1:97': { handle: 'referred', ref: 'zaal', project: 'A referred project' },
@@ -88,15 +88,14 @@ try {
     if (leakedVals.length) fail(`secret value(s) still present in the output: ${leakedVals.join(', ')}`);
     else ok('no dropped key\'s value survives anywhere in the blob');
 
-    // Emails: non-allowlisted scrubbed, including one nested two levels deep.
+    // Emails: every one scrubbed, including one nested two levels deep.
     for (const addr of ['entrant@gmail.com', 'deep.person@yahoo.co.uk']) {
       if (blob.includes(addr)) fail(`entrant email survived: ${addr}`);
     }
     if (!blob.includes('entrant@gmail.com') && !blob.includes('deep.person@yahoo.co.uk')) {
       ok('entrant emails scrubbed, including one nested inside fields{}');
     }
-    if (blob.includes('info@thezao.com')) ok('allowlisted role address preserved');
-    else fail('allowlisted info@thezao.com was scrubbed - the allowlist is not working');
+    if (/@/.test(blob)) fail('an email address survived'); else ok('no email address is kept, whoever owns it');
 
     // Non-private data must be untouched: a redactor that eats the season is not a fix.
     if (JSON.stringify(r.out.data['zabal:subs:recent']) === JSON.stringify(['99', '1', '98', '2'])) ok('submission index passed through unchanged');
@@ -115,8 +114,8 @@ try {
     if (r.out.data['zabal:sub:v1:97']?.project === 'A referred project') ok('the referred submission itself survives, minus its ref');
     else fail('stripping ref damaged the submission');
 
-    if (r.out.redacted?.emails_redacted === 2) ok('reports 2 emails redacted, matching what was planted');
-    else fail(`emails_redacted = ${r.out.redacted?.emails_redacted}, expected 2`);
+    if (r.out.redacted?.emails_redacted === 3) ok('reports 3 emails redacted, matching what was planted');
+    else fail(`emails_redacted = ${r.out.redacted?.emails_redacted}, expected 3`);
   }
 
   // --- 2. a missing data object must refuse, not write an empty backup ---
@@ -128,6 +127,140 @@ try {
   const later = run(REDACTOR, { ok: true, data: { 'zabal:sub:v1:1': { handle: 'x', uploadSecret: 'made-up' } } });
   if (later.exit !== 0 && !later.stdout.includes('made-up')) ok('an unlisted credential field stops the run, by name only');
   else fail('an unlisted credential field was published or its value was printed');
+
+  // --- 2c. the shapes Upstash really returns: JSON text inside a value, and a flat name/value list ---
+  const SHAPES = {
+    'zabal:agent:by:someone': 'agent-token-1',
+    'zabal:agent:byfid:7': 'agent-token-2',
+    'zabal:game:addr': ['someone', 'wallet-1'],
+    'zabal:joins': ['7', JSON.stringify({ username: 'joined-person' })],
+    'zabal:sub:v1:1': JSON.stringify({ handle: 'a', editToken: 'text-token', fields: { wallet: 'wallet-2' } }),
+    'zabal:sub:v1:2': ['handle', 'b', 'editToken', 'flat-token', 'reviewNote', 'private-note'],
+    'zabal:intake:items': ['id1', JSON.stringify({ wallet: 'wallet-3', project: 'kept project' })],
+    'zabal:subs:recent': ['1', '10', '2', '20'],
+    'zabal:text': '{not json, kept as is',
+  };
+  const s = run(REDACTOR, { ok: true, data: SHAPES });
+  if (s.exit !== 0) fail(`the redactor exited ${s.exit} on the shapes export: ${s.stdout.trim()}`);
+  else {
+    const blob = JSON.stringify(s.out.data);
+    const left = ['agent-token-1', 'agent-token-2', 'wallet-1', 'wallet-2', 'wallet-3', 'joined-person',
+      'text-token', 'flat-token', 'private-note'].filter((v) => blob.includes(v));
+    if (left.length) fail(`private value(s) survived in JSON text or a flat list: ${left.join(', ')}`);
+    else ok('private values inside JSON text and flat lists are removed');
+    if (blob.includes('kept project') && s.out.data['zabal:text'] === SHAPES['zabal:text']
+      && JSON.stringify(s.out.data['zabal:subs:recent']) === JSON.stringify(SHAPES['zabal:subs:recent'])) ok('everything else in those shapes is kept');
+    else fail('the shapes export lost data it should keep');
+  }
+  for (const [shape, value] of Object.entries({
+    'JSON text': JSON.stringify({ a: [{ accessKey: 'made-up' }] }),
+    'JSON text inside JSON text': JSON.stringify({ a: JSON.stringify({ tokens: 'made-up' }) }),
+    'a flat list': ['name', 'x', 'authKey', 'made-up'],
+  })) {
+    const v = run(REDACTOR, { ok: true, data: { 'zabal:new': value } });
+    if (v.exit !== 0 && !v.stdout.includes('made-up')) ok(`an unlisted private field in ${shape} stops the run`);
+    else fail(`an unlisted private field in ${shape} was published`);
+  }
+
+  // --- 2e. wallets, voter lists and visits go; cast hashes and text written for the public stay ---
+  const hex = (n) => '0x' + String(n).repeat(40);
+  const people = run(REDACTOR, { ok: true, data: {
+    'zabal:builds': [hex(1), JSON.stringify(['acme/launch-token'])],
+    'zabal:builds:fid': [hex(1), '7'],
+    'zabal:clips:addr': ['someone', hex(2)],
+    'zabal:new': { [hex(3)]: { note: ` ${hex(4)} ` } },
+    'zabal:activity:v1': [JSON.stringify({ castHash: hex(5), payTo: hex(6) })],
+    'zabal:intake:poidh:seen': [hex(7), hex(8)],
+    'zabal:sub:v1:1': { answer: `our token is ${hex(9)} on base` },
+    'zabal:commentlike:voters:v1:c1': ['fid-901'], 'zabal:buildvote:voters:v1:acme/x': ['fid-902'],
+    'zabal:present:2026-12-22': ['fid-903'], 'zabal:live:present': ['fid-904', '1'],
+    'zg:bonfire:queries:v1': [JSON.stringify({ q: 'fid-905' })], 'zg:bonfire:pending': ['fid-906'],
+    'rl:join:203.0.113.9': 1, 'zabal:gamenonce:n1': 'fid-907', 'zabal:winqueue': ['fid-908'],
+  } });
+  if (people.exit !== 0) fail(`the redactor exited ${people.exit} on the people export: ${people.stdout.trim()}`);
+  else {
+    const blob = JSON.stringify(people.out.data);
+    const left = [1, 2, 3, 4, 6].filter((n) => blob.includes(hex(n)));
+    if (left.length) fail(`wallet(s) survived: ${left.join(', ')}`); else ok('bare wallets are masked in names, values and JSON text');
+    if ([5, 7, 8, 9].every((n) => blob.includes(hex(n))) && blob.includes('acme/launch-token')) ok('cast hashes, public text and repo names are kept');
+    else fail('a cast hash, public text or a repo name was lost');
+    if (/fid-90|203\.0\.113/.test(blob)) fail('a voter, visitor, search or IP address survived'); else ok('voter lists, visits, searches and IP keys are dropped');
+  }
+
+  const idOf = (n) => `${hex(n)}:my-project`;
+  const intake = run(REDACTOR, { ok: true, data: {
+    [`zabal:intake:builder:${hex(1)}`]: [idOf(1)],
+    [`zabal:intake:builder:${hex(2)}`]: [idOf(2)],
+    'zabal:intake:feed': [idOf(1), '10', idOf(2), '20'],
+    'zabal:intake:items': [idOf(1), JSON.stringify({ id: idOf(1), castHash: hex(5) }), idOf(2), JSON.stringify({ id: idOf(2) })],
+    'zabal:comments:v1:deep.person@yahoo.co.uk': ['c1', '{}'],
+    'zabal:sub:v1:3': { sourceEventId: 'mail-event-1', answer: `https://example.com/token/${hex(9)}` },
+  } });
+  if (intake.exit !== 0) fail(`the redactor exited ${intake.exit} on the intake export: ${intake.stdout.trim()}`);
+  else {
+    const blob = JSON.stringify(intake.out.data);
+    if ([1, 2].some((n) => blob.includes(hex(n)))) fail('a wallet inside an id or a key name survived');
+    else ok('wallets inside ids and key names are masked');
+    if (Object.keys(intake.out.data).length === 6 && new Set(intake.out.data['zabal:intake:feed']).size === 4
+      && blob.includes(':my-project') && blob.includes(hex(5)) && blob.includes(hex(9))) ok('two masked builders stay two records, and cast hashes and links are kept');
+    else fail('masking merged two records or removed a cast hash or a link');
+    if (/yahoo|mail-event-1/.test(blob)) fail('an email in a key name or an email event id survived'); else ok('emails in key names and email event ids are removed');
+  }
+
+  // --- 2f. ordinary names must not stop the backup or lose a neighbour ---
+  const NAMES = {
+    'zabal:builds:track': ['acme/launch-token', 'builder', 'wallet', 'artist'],
+    'zabal:scores:v1': ['basetoken', '12', 'ref', '3'],
+    'zabal:game:all:zao2048': ['wallet', '99', 'secret', '5'],
+    'zabal:subs:byhandle:jwt': ['1', '2'],
+    'zabal:sub:v1:2': { handle: 'x', tags: ['wallet', 'keep-me'], fields: { authtoken: 'typed-by-entrant', project: 'Kept' } },
+  };
+  const names = run(REDACTOR, { ok: true, data: NAMES });
+  if (names.exit !== 0) fail(`an ordinary name stopped the backup: ${names.stdout.trim()}`);
+  else {
+    const lists = Object.keys(NAMES).filter((k) => Array.isArray(NAMES[k]));
+    const same = lists.every((k) => JSON.stringify(names.out.data[k]) === JSON.stringify(NAMES[k]));
+    const sub = names.out.data['zabal:sub:v1:2'];
+    if (same && sub.tags.length === 2 && sub.fields.project === 'Kept') ok('names such as "launch-token", "wallet" and "ref" are kept in lists');
+    else fail('an ordinary name in a list was changed or dropped');
+    if (sub.fields.authtoken) fail('a credential-named form entry was published'); else ok('a credential-named form entry is removed without stopping the backup');
+  }
+
+  // --- 2g. the wallet check at the end works when the masking does not ---
+  const noMask = join(tmp, 'nomask.py');
+  writeFileSync(noMask, readFileSync(REDACTOR, 'utf8').replace(/^WALLET_PLACEHOLDER = .*$/m, `WALLET_PLACEHOLDER = "${hex(1)}"`));
+  if (run(noMask, { ok: true, data: { 'zabal:builds': [hex(1), '[]'] } }).exit !== 0) ok('a wallet that is not masked stops the run');
+  else fail('an unmasked wallet was published');
+  for (const [where, data] of Object.entries({ 'a key name': { [`zabal:intake:builder:${hex(1)}`]: ['x'] }, 'an id': { 'zabal:intake:feed': [idOf(1), '1'] } })) {
+    if (run(noMask, { ok: true, data }).exit !== 0) ok(`a wallet left in ${where} stops the run`);
+    else fail(`a wallet left in ${where} was published`);
+  }
+
+  const named = run(REDACTOR, { ok: true, data: { [`zabal:x:my wallet ${hex(3)}`]: 'v', 'zabal:y': { [`see https://example.com/${hex(4)}`]: 1 } } });
+  if (named.exit === 0 && ![3, 4].some((n) => JSON.stringify(named.out.data).includes(hex(n)))) ok('a wallet in a name with a space or a link is masked');
+  else fail('a wallet in a name with a space or a link survived');
+  if (run(noMask, { ok: true, data: { [`zabal:x:my wallet ${hex(3)}`]: 'v' } }).exit !== 0) ok('a wallet left in a name with a space stops the run');
+  else fail('a wallet left in a name with a space was published');
+  const two = { 'zabal:c:one.person@example.org': 'a', 'zabal:c:two.person@example.org': 'b' };
+  const apart = run(REDACTOR, { ok: true, data: two });
+  if (apart.exit === 0 && Object.keys(apart.out.data).length === 2 && !JSON.stringify(apart.out.data).includes('@')) ok('two emails in key names are masked and stay two records');
+  else fail('two email keys were merged, kept or refused');
+  const noScrub = join(tmp, 'noscrub.py');
+  writeFileSync(noScrub, readFileSync(REDACTOR, 'utf8').replace(/^EMAIL_PLACEHOLDER = .*$/m, `EMAIL_PLACEHOLDER = "${EXPORT.data['zabal:contact:role'].split(' ').pop()}"`));
+  if (run(noScrub, { ok: true, data: { 'zabal:contact:role': EXPORT.data['zabal:contact:role'] } }).exit !== 0) ok('one of our own addresses left in the output stops the run');
+  else fail('one of our own addresses was published');
+  const oneName = join(tmp, 'onename.py');
+  writeFileSync(oneName, readFileSync(REDACTOR, 'utf8').replace(/^EMAIL_PLACEHOLDER = .*$/m, 'EMAIL_PLACEHOLDER = "[redacted-email]"'));
+  if (run(oneName, { ok: true, data: two }).exit !== 0) ok('two names that become one stop the run');
+  else fail('two records were merged without a word');
+
+  // --- 2d. a failed read must not replace a good backup ---
+  const hollow = Object.fromEntries(Object.keys(EXPORT.data).map((k) => [k, null]));
+  if (run(REDACTOR, { ok: true, data: hollow }).exit !== 0) ok('refuses an export whose values are all empty');
+  else fail('accepted an export whose values are all empty');
+  const one = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`zabal:k${i}`, i ? 'v' : null]));
+  if (run(REDACTOR, { ok: true, data: one }).exit === 0) ok('one expired key in forty does not stop the backup');
+  else fail('one expired key stopped the whole backup');
 
   const noStrip = join(tmp, 'nostrip.py');
   writeFileSync(noStrip, readFileSync(REDACTOR, 'utf8').replace(/^DROP_FIELDS = .*$/m, 'DROP_FIELDS = ()'));
@@ -141,10 +274,10 @@ try {
   let src = readFileSync(gutted, 'utf8');
   src = src.replace(/^DROP_PREFIXES = \([\s\S]*?\)$/m, 'DROP_PREFIXES = ()')
            .replace(/^DROP_EXACT = .*$/m, 'DROP_EXACT = ()')
-           .replace(/^EMAIL_PLACEHOLDER = .*$/m, 'EMAIL_PLACEHOLDER = "[redacted-email]"\nALLOWED_EMAILS_OVERRIDE = None');
+           .replace(/^EMAIL_PLACEHOLDER = .*$/m, 'EMAIL_PLACEHOLDER = "[redacted-email]"');
   // Neuter the scrubber itself, so it returns values untouched.
-  src = src.replace(/def scrub_emails\(value, counter\):\n    """[^"]*"""/,
-    'def scrub_emails(value, counter):\n    """gutted for the test"""\n    return value');
+  src = src.replace(/def scrub_emails\(value, counter, numbers\):\n    """[^"]*"""/,
+    'def scrub_emails(value, counter, numbers):\n    """gutted for the test"""\n    return value');
   writeFileSync(gutted, src);
   const g = run(gutted, EXPORT);
   if (g.exit !== 0) ok('a gutted redactor is caught - it exits non-zero instead of leaking');
