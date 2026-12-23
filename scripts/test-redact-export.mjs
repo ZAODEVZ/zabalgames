@@ -45,8 +45,8 @@ const EXPORT = {
     'zabal:agent:tok:abc': 'secret-agent-token',                   // auth token
     'zabal:profile:nonce:xyz': 'one-time-nonce',                   // auth nonce
     'zabal:notif:tokens': ['notif-token-1', 'notif-token-2'],      // exact-match drop
-    'zabal:sub:v1:99': { handle: 'someone', email: 'entrant@gmail.com', project: 'A thing' },
-    'zabal:sub:v1:98': { handle: 'nested', fields: { contact: 'deep.person@yahoo.co.uk' } },
+    'zabal:sub:v1:99': { handle: 'someone', email: 'entrant@gmail.com', project: 'A thing', editToken: 'owner-token-1' },
+    'zabal:sub:v1:98': { handle: 'nested', fields: { contact: 'deep.person@yahoo.co.uk', edit_token: 'owner-token-2' } },
     'zabal:subs:recent': ['99', '1', '98', '2'],                   // must survive intact
     'zabal:points:tally': { someone: 12 },                         // must survive intact
     'zabal:contact:role': 'reach us at info@thezao.com',            // allowlisted, must survive
@@ -83,7 +83,7 @@ try {
     else ok('every ballot, token and nonce key dropped');
 
     // And their VALUES must not appear anywhere, even detached from their key.
-    const secrets = ['secret-agent-token', 'one-time-nonce', 'notif-token-1'];
+    const secrets = ['secret-agent-token', 'one-time-nonce', 'notif-token-1', 'owner-token-1', 'owner-token-2'];
     const leakedVals = secrets.filter((s) => blob.includes(s));
     if (leakedVals.length) fail(`secret value(s) still present in the output: ${leakedVals.join(', ')}`);
     else ok('no dropped key\'s value survives anywhere in the blob');
@@ -123,6 +123,16 @@ try {
   const noData = run(REDACTOR, { ok: true });
   if (noData.exit !== 0) ok('refuses an export with no data object');
   else fail('accepted an export with no data object - that writes an empty backup that looks fine');
+
+  // --- 2b. a credential field nobody listed must stop the run, not be published ---
+  const later = run(REDACTOR, { ok: true, data: { 'zabal:sub:v1:1': { handle: 'x', uploadSecret: 'made-up' } } });
+  if (later.exit !== 0 && !later.stdout.includes('made-up')) ok('an unlisted credential field stops the run, by name only');
+  else fail('an unlisted credential field was published or its value was printed');
+
+  const noStrip = join(tmp, 'nostrip.py');
+  writeFileSync(noStrip, readFileSync(REDACTOR, 'utf8').replace(/^DROP_FIELDS = .*$/m, 'DROP_FIELDS = ()'));
+  if (run(noStrip, EXPORT).exit !== 0) ok('emptying DROP_FIELDS is caught by the verifier');
+  else fail('emptying DROP_FIELDS published owner tokens and exited 0');
 
   // --- 3. THE LOAD-BEARING CASE: a gutted redactor must fail this test ---
   // If this passes, every check above is theatre.

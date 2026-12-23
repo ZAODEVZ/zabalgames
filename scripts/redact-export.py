@@ -83,6 +83,29 @@ FORBIDDEN_IN_OUTPUT = (
     "zabal:ref:",
 )
 
+# Fields removed wherever they appear inside a value. Submissions are committed whole, so
+# dropping keys is not enough. Matched without case, "_" or "-".
+DROP_FIELDS = ("edittoken", "tokenhash")
+
+# The verifier's own rule, kept apart from DROP_FIELDS for the reason given above: any
+# field whose name says it is a credential fails the run, including ones added later.
+CREDENTIAL_FIELD = re.compile(r"(token|tokenhash|secret|password|nonce|apikey|privatekey)$")
+
+
+def plain_name(name):
+    return re.sub(r"[_-]", "", str(name)).lower()
+
+
+def credential_fields(value):
+    """Names of non-empty credential fields at any depth."""
+    if isinstance(value, dict):
+        own = {str(k) for k, v in value.items() if v and CREDENTIAL_FIELD.search(plain_name(k))}
+        return own.union(*(credential_fields(v) for v in value.values()))
+    if isinstance(value, list):
+        return set().union(*(credential_fields(v) for v in value))
+    return set()
+
+
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 EMAIL_PLACEHOLDER = "[redacted-email]"
 
@@ -139,6 +162,7 @@ def redact(doc):
     # value as `ref`, and submissions are committed whole. Strip the field wherever it
     # appears, at any depth, so the backup cannot publish who referred whom.
     refs_dropped = [0]
+    fields_dropped = [0]
 
     def strip_ref(value):
         if isinstance(value, dict):
@@ -147,6 +171,9 @@ def redact(doc):
                 if k == "ref" and isinstance(v, (str, type(None))):
                     if v:
                         refs_dropped[0] += 1
+                    continue
+                if plain_name(k) in DROP_FIELDS:
+                    fields_dropped[0] += 1
                     continue
                 out[k] = strip_ref(v)
             return out
@@ -169,6 +196,7 @@ def redact(doc):
         "keys_kept": len(kept),
         "emails_redacted": counter[0],
         "referrals_stripped": refs_dropped[0],
+        "fields_stripped": fields_dropped[0],
     }
     return out
 
@@ -200,6 +228,10 @@ def main():
                 "redaction failed: %s survived (matches forbidden pattern %r). "
                 "This repo is PUBLIC - refusing to write the backup." % (key, hit)
             )
+
+    named = sorted(credential_fields(out["data"]))
+    if named:
+        raise SystemExit("redaction failed: credential field(s) survived: %s" % ", ".join(named))
 
     with open(sys.argv[2], "w") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
