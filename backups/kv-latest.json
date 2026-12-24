@@ -1,5 +1,5 @@
 {
- "count": 58,
+ "count": 59,
  "data": {
   "qv:tally:artist": [
    "19",
@@ -44,6 +44,7 @@
    "9"
   ],
   "zabal:activity:v1": [
+   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x92a8ab1717a6cbb4cb1b95c1a318510dd80a3653\",\"ts\":1798111778205}",
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x5747190a9ac5f4bd26be5d6a1ec1f53ec879ef97\",\"ts\":1797951526879}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x219ae9e4fdb8d234575357caba7951b878d8d8b5\",\"ts\":1797585583806}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x57b732a79b999739a2119bbaeff5dc48321f03bf\",\"ts\":1797419472539}",
@@ -92,30 +93,29 @@
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xa9d8dddd0c042d9c9668039e75748c36218333b5\",\"ts\":1788626494974}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xed9b02892f4aa25af847a37a90a2c0c92e12158c\",\"ts\":1788438155946}",
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xe0516c9c8fbc5f23902a7312cb32b6313ae60ba7\",\"ts\":1788275500991}",
-   "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x23bb382f1f6a5e67a9b05ce6facbc209fc7ceca8\",\"ts\":1788099453286}",
-   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x15bb86f1e68738021a41f7c0e40f5b92f6ddbec5\",\"ts\":1788099307210}"
+   "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x23bb382f1f6a5e67a9b05ce6facbc209fc7ceca8\",\"ts\":1788099453286}"
   ],
   "zabal:builds": [
-   "[redacted-wallet]",
-   "[\"Earnwithalee7890/x402-conduit\"]",
-   "[redacted-wallet]",
-   "[\"bankrdex/HOODIE\"]",
-   "[redacted-wallet]",
-   "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
-   "[redacted-wallet]",
+   "[redacted-wallet-1]",
    "[\"ZAODEVZ/zabalgames\"]",
-   "[redacted-wallet]",
-   "[\"BrandonDucar/proof-drop-zabal\"]"
+   "[redacted-wallet-2]",
+   "[\"BrandonDucar/proof-drop-zabal\"]",
+   "[redacted-wallet-3]",
+   "[\"Earnwithalee7890/x402-conduit\"]",
+   "[redacted-wallet-4]",
+   "[\"bankrdex/HOODIE\"]",
+   "[redacted-wallet-5]",
+   "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]"
   ],
   "zabal:builds:track": [
+   "bankrdex/HOODIE",
+   "artist",
    "BrandonDucar/proof-drop-zabal",
    "builder",
    "Earnwithalee7890/x402-conduit",
    "builder",
    "ZAODEVZ/zabalgames",
-   "builder",
-   "bankrdex/HOODIE",
-   "artist"
+   "builder"
   ],
   "zabal:commentlikes:v1:recordings/9": [
    "mqdz6tcg-f5k",
@@ -143,11 +143,11 @@
    "{\"id\":\"ghostmintops:poidh\",\"source\":\"poidh\",\"builder\":{\"handle\":\"ghostmintops\",\"fid\":1477142},\"project\":\"poidh\",\"url\":\"https://poidh.xyz/base/bounty/1249\",\"repo\":null,\"note\":\"I just submitted a claim on @zaal's poidh bounty ZABAL Gamez Open Pot \ud83d\udcf8\",\"castHash\":\"0x9bf70d9f586f054198468ce9244dc72bad636e56\",\"ts\":1782958724567}"
   ],
   "zabal:intake:poidh:seen": [
+   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
+   "0xdd5926067007d112f02d9e767e7f05c27eb0956c",
    "0x1f02ece4180c862776f9783ebb9a77440fd36c26",
    "0x699e2ec92b0f93b6b7cd1b9f18612a82424ea011",
-   "0x96ae587b13bce348baba32cdd171b378ce102c60",
-   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
-   "0xdd5926067007d112f02d9e767e7f05c27eb0956c"
+   "0x96ae587b13bce348baba32cdd171b378ce102c60"
   ],
   "zabal:live:notif-seq": 17,
   "zabal:scores:v1": [
@@ -332,7 +332,7 @@
    "1321999",
    "75",
    "635889",
-   "83"
+   "86"
   ],
   "zabal:sub:v1:1": {
    "answer": "E2E test draft from the build terminal - safe to reject.",
@@ -351,7 +351,7 @@
    "answer": "I created a song using Suno,and Ableton. I was once an artist that was anti ai when I found these tools I found the fun in creating again. So this is a song titled the call out I wrote the lyrics recorded my vocals into Suno,and that was the moment I became a hybrid artist",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-1]",
    "fid": null,
    "fields": {
     "builderName": "LadyrynNemesis",
@@ -379,7 +379,7 @@
    "answer": "A neon-themed Tetris game built as a Farcaster Mini App. Every game costs 0.1 USDC, charged directly from the player's Farcaster (Base) wallet. Includes unlockable skins, wagered 1v1 duels, and a live leaderboard. Looking to add tournaments and more features.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-2]",
    "fid": null,
    "fields": {
     "builderName": "@kayonfire",
@@ -407,7 +407,7 @@
    "answer": "A service for commons to fundraise without debt and keep their resources out of the market forever",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-3]",
    "fid": null,
    "fields": {
     "builderName": "@mettodo",
@@ -437,7 +437,7 @@
    "answer": "Savings circles on the blockchain: save and get interest free loans with people you trust",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-3]",
    "fid": null,
    "fields": {
     "builderName": "@breadcoop",
@@ -465,7 +465,7 @@
    "answer": "A WEB3 Onboarding app that helps musicians learn about Onchain opportunities and the advantages they come with..",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-1]",
    "fid": null,
    "fields": {
     "builderName": "LadyrynNemesis",
@@ -493,7 +493,7 @@
    "answer": "A dashboard that reads an artist's Respect (Optimism), Empire Builder rank (Base), and WaveWarZ battle record (Solana) and shows it all in one place.  We combine three separate ecosystems that don't talk to each other anywhere else. WaveWarZ's dashboard only knows about WaveWarZ. It has no idea what your Respect balance is (that's Optimism) or your Empire Builder rank. Nobody today can see \"this artist's full standing across everything ZAO\" in one place \u2014 not even ZAO's own team, as far as the public docs show.\nA WaveWarZ profile page is a live webpage WaveWarZ controls. If it goes down, changes its numbers, or the artist wants to prove their standing to someone who's never heard of WaveWarZ (a festival booker, a label, a sponsor), that person has to trust a website they don't know. An EAS attestation is a permanent, independently-verifiable record on a public blockchain \u2014 it exists whether or not wavewarz.info is online in six months, and anyone can check it against zero platform. Sign in with Farcaster or connect a wallet directly. Mint a permanent, verifiable EAS attestation of your standing on Base - something to show a festival, sponsor, or label without needing them to trust a screenshot. Bridges an artist's Base and Solana wallets automatically via their Farcaster verified addresses, so one person's full ZAO footprint shows up in one view.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-4]",
    "fid": null,
    "fields": {
     "builderName": "Pascaline",
@@ -521,7 +521,7 @@
    "answer": "A manga-style series about five art school friends who turn their talent for forgery into an underground operation, blurring the line between genius and crime, one masterpiece at a time.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-5]",
    "fid": null,
    "fields": {
     "builderName": "dee-13",
@@ -549,7 +549,7 @@
    "answer": "ColorZAO is an interactive discovery platform where users paint grayscale canvases to reveal independent artworks, creative projects, workshops, and ecosystem facts. Instead of scrolling through lists, users uncover creators through play, leave meaningful critiques, and help surface great work. Our long-term vision is to become the discovery layer for independent artists, where people can discover, support, and collect art, music, and other creative works from creators around the world.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-6]",
    "fid": null,
    "fields": {
     "builderName": "@uniquebeing404",
@@ -577,7 +577,7 @@
    "answer": "HOOD IS ONLINE DIGITAL MARKET FOR EVERYONE AI AND HUMAN.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-7]",
    "fid": null,
    "fields": {
     "builderName": "Presdency.eth",
@@ -605,7 +605,7 @@
    "answer": "I made a video were i was teaching artist how to blend all genres and be versatile in every beat Successfully",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-8]",
    "fid": null,
    "fields": {
     "builderName": "https://x.com/Gesd01",
@@ -677,7 +677,7 @@
    "answer": "\u0e40\u0e25\u0e48\u0e19\u0e40\u0e01\u0e21",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-9]",
    "fid": null,
    "fields": {
     "builderName": "\u0e40\u0e21\u0e23\u0e35 \u0e40\u0e1e\u0e47\u0e0a\u0e23\u0e08\u0e31\u0e19\u0e17\u0e23\u0e4c",
@@ -705,7 +705,7 @@
    "answer": "A media-led social entertainment community for games, anime, crafts, and electronics fans. Share Lore. Make More.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-10]",
    "fid": null,
    "fields": {
     "builderName": "Wu Longzhong",
@@ -761,7 +761,7 @@
    "answer": "MangaTranslate translates manga and webtoon images with AI and fills original speech bubbles with translated text. It provides an enterprise translation reader, batch translation, online editor, and API for studios.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-11]",
    "fid": null,
    "fields": {
     "builderName": "ficory LLC / Montell",
@@ -789,7 +789,7 @@
    "answer": "EffectCraft is an open-source motion graphics and VFX compositor written in pure Rust. Compositions, layers, keyframes with a graph editor, 259 effects, JavaScript expressions, 3D cameras and lights with soft shadows, and a render queue that exports H.264/ProRes with alpha, image sequences, GIF",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-12]",
    "fid": null,
    "fields": {
     "builderName": "Brooks",
@@ -817,7 +817,7 @@
    "answer": "EffectCraft is an open-source motion graphics and VFX compositor written in pure Rust. Compositions, layers, keyframes with a graph editor, 259 effects, JavaScript expressions, 3D cameras and lights with soft shadows, and a render queue that exports H.264/ProRes with alpha, image sequences, GIF",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-12]",
    "fid": null,
    "fields": {
     "builderName": "Brooks",
@@ -901,7 +901,7 @@
    "answer": "Canvas64 is a live wall of 64 wallet-controlled profiles on Base. A creator can inspect current prices, buy out a cell with their own Base USDC and ETH gas, then set a photo, name and supported links. Another buyer can later replace that profile through the published buyout rules. We are looking for creator feedback on a short read-only walkthrough and the value of this profile format. This is not an impression package: no traffic, audience or future resale is promised. Public inspection needs no wallet. Profile editing requires the owning EOA signature; smart-account signatures are unsupported. Independent contract audit is planned, not completed. Platform source is private; only the optional agent instructions carry MIT-0. This is an ongoing project submission, not an entry to the completed Season 1 competition.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-13]",
    "fid": null,
    "fields": {
     "builderName": "@canvas64com",
@@ -958,7 +958,7 @@
    "answer": "A browser tool for exploring campaign and product imagery before committing to production. Start with a text brief to draft a new composition, or upload a reference photo and describe the change you want. Shop owners can compare settings for catalog photos, designers can test lighting or framing for a client brief, and creators can plan thumbnail or social graphics. A sign-in and credits are required for generation. Review any generated image for accuracy before using it as a final asset.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-14]",
    "fid": null,
    "fields": {
     "builderName": "AIBanana3",
@@ -986,7 +986,7 @@
    "answer": "We built a free games space for adults (18+) who want to share a puzzle or play at their own pace. Send a friend a picture to piece back together, step into a theater mystery, or sit down at a card table. The public tour lets you see the rooms before deciding where to begin. Playing requires a free account. No payment or credit card is needed.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-15]",
    "fid": null,
    "fields": {
     "builderName": "WINLUMA",
@@ -1010,11 +1010,39 @@
    "ts": 1798011848351,
    "updatedTs": 1798011848351
   },
+  "zabal:sub:v1:32": {
+   "answer": "A one-minute game for an adult Farcaster room. Anyone can host it for free. The two cards are real Celery samples on BNB Chain. The match is a house rule for chat. No account, wallet, prizes or purchases.\n\nOpen the demo and scroll to ATK, DEF and SPD on Bronze Leaf #2. Silver Bloom #1 has 458 / 326 / 388.\n\nSoundcheck. The opponent has 245 / 335 / 420, in that same order. Beat two of those three numbers to win. Type Leaf or Bloom. Which wins?\n\nEncore. Keep the same cards. The host swaps just the opponent\u2019s attack and defense, giving 335 / 245 / 420. Would you change your pick? Ask one guest to explain the switch using just two numbers.\n\nThe media link lets you check both cards and their original bills. The repository is for that free replay. On the demo, Play opens a cost preview. Separate live draws are random, use a slot or credit and cost BNB for keeper prepayment and gas even when the card price is waived. Settlement can fail. No cancellation or refund once accepted.",
+   "attachments": [],
+   "consent": true,
+   "email": null,
+   "fid": null,
+   "fields": {
+    "builderName": "Celery Card Club",
+    "demoUrl": "https://app.celery.trade/item/2",
+    "description": "A one-minute game for an adult Farcaster room. Anyone can host it for free. The two cards are real Celery samples on BNB Chain. The match is a house rule for chat. No account, wallet, prizes or purchases.\n\nOpen the demo and scroll to ATK, DEF and SPD on Bronze Leaf #2. Silver Bloom #1 has 458 / 326 / 388.\n\nSoundcheck. The opponent has 245 / 335 / 420, in that same order. Beat two of those three numbers to win. Type Leaf or Bloom. Which wins?\n\nEncore. Keep the same cards. The host swaps just the opponent\u2019s attack and defense, giving 335 / 245 / 420. Would you change your pick? Ask one guest to explain the switch using just two numbers.\n\nThe media link lets you check both cards and their original bills. The repository is for that free replay. On the demo, Play opens a cost preview. Separate live draws are random, use a slot or credit and cost BNB for keeper prepayment and gas even when the card price is waived. Settlement can fail. No cancellation or refund once accepted.",
+    "helpWanted": "For one adult host in the ZAO community, try reading only the first round aloud. Does your guest know where to find the three numbers on a phone? A pause there tells us which part needs a clearer cue. No wallet details or screenshots.",
+    "mediaUrl": "https://celery-web.github.io/leaf-lab/replay.html#fees",
+    "project": "Celery \u00b7 Leaf or Bloom? A two-card game for live chat (18+)",
+    "repoUrl": "https://github.com/celery-web/leaf-lab",
+    "stage": "ready",
+    "track": "creator"
+   },
+   "handle": null,
+   "id": "32",
+   "kind": "project",
+   "pfp": null,
+   "project": "Celery \u00b7 Leaf or Bloom? A two-card game for live chat (18+)",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798049478770,
+   "updatedTs": 1798049478770
+  },
   "zabal:sub:v1:4": {
    "answer": "i created an app that makes onboarding onto web3 simple,i did this because in my country Zambia,the people are skeptical about the blockchain and have negative ideas towards it or scams and so i built this gateway to onboard artists from my country and also globally for anyone who has little to no understanding of web3,crypto etc.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-16]",
    "fid": null,
    "fields": {
     "builderName": "n3mesis",
@@ -1100,7 +1128,7 @@
    "answer": "A visual add for Zabal Gamez",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-17]",
    "fid": null,
    "fields": {
     "builderName": "IMan Afrikah",
@@ -1128,7 +1156,7 @@
    "answer": "TayDex is a creator-first, non-custodial prediction market on Base using USDC. Anyone can inspect three active sourced markets now; eligible 18+ users can sign in, read the auditable rule, deadline and source, then review a $1 quote. It is early: 0 verified independent traders. We built a creator format that turns one falsifiable question into a rule plus a polished vertical short. No token, giveaway, fake volume or traction claim. Trading can lose the full amount.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-18]",
    "fid": null,
    "fields": {
     "builderName": "Halit Tayyar / @taydexfun",
@@ -1156,7 +1184,7 @@
    "answer": "I created a song about ZABAL Gamez using Suno and Ableton. I wrote the lyrics, recorded my vocals into Suno, shaped the final sound in Ableton, and brought the vision to life.\n\nThen I took the finished track to ChatGPT and Grok, where I turned the song into a complete cinematic music video. Using storytelling through AI-generated visuals, every step pushed the creative process further.\n\nThat was the moment I realized I'm not replacing creativity with AI, I'm amplifying it. I'm a hybrid artist, using technology to turn ideas into experiences.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email]",
+   "email": "[redacted-email-1]",
    "fid": null,
    "fields": {
     "builderName": "LadyrynNemesis",
@@ -1230,7 +1258,9 @@
    "30",
    "1796991709496",
    "31",
-   "1798011848351"
+   "1798011848351",
+   "32",
+   "1798049478770"
   ],
   "zabal:subs:byhandle:breadcoop": [
    "13"
@@ -1249,42 +1279,43 @@
   ],
   "zabal:subs:bystatus:approved": [
    "26",
-   "29",
-   "6",
-   "24",
-   "25",
-   "10",
-   "12",
-   "17",
-   "23",
    "28",
-   "27",
+   "30",
    "31",
-   "5",
-   "7",
    "8",
-   "9",
-   "11",
-   "14",
+   "15",
    "19",
    "20",
-   "30",
+   "24",
+   "5",
+   "7",
    "13",
-   "15",
+   "14",
    "21",
-   "22"
+   "22",
+   "27",
+   "32",
+   "9",
+   "11",
+   "17",
+   "25",
+   "29",
+   "6",
+   "10",
+   "12",
+   "23"
   ],
   "zabal:subs:bystatus:draft": [
+   "3",
    "16",
-   "18",
-   "3"
+   "18"
   ],
   "zabal:subs:bystatus:pending": [
-   "1",
    "2",
-   "4"
+   "4",
+   "1"
   ],
-  "zabal:subs:counter": 31,
+  "zabal:subs:counter": 32,
   "zabal:subs:drafts": [
    "3",
    "1784862501183",
@@ -1355,27 +1386,37 @@
    "30",
    "1796991709496",
    "31",
-   "1798011848351"
+   "1798011848351",
+   "32",
+   "1798049478770"
   ]
  },
- "generated": "2026-12-23T12:25:39.278Z",
+ "generated": "2026-12-24T12:34:44.232Z",
  "ok": true,
  "prefix": null,
  "redacted": {
-  "emails_redacted": 0,
-  "fields_stripped": 58,
-  "keys_dropped": {},
-  "keys_kept": 58,
+  "emails_redacted": 22,
+  "fields_stripped": 125,
+  "keys_dropped": {
+   ":voters:": 1,
+   "qv:ballots:": 3,
+   "zabal:builds:fid": 1,
+   "zabal:game:addr": 1,
+   "zabal:joins": 1,
+   "zabal:present:": 2,
+   "zg:bonfire:": 1
+  },
+  "keys_kept": 59,
   "note": "This repository is public. Per-voter ballots, auth tokens/nonces, wallets and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
   "referrals_stripped": 0,
-  "wallets_masked": 0
+  "wallets_masked": 5
  },
  "truncated": false,
  "types": {
   "hash": 11,
   "list": 2,
-  "set": 12,
-  "string": 33,
+  "set": 13,
+  "string": 34,
   "zset": 9
  }
 }
