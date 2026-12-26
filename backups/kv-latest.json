@@ -97,15 +97,15 @@
   ],
   "zabal:builds": [
    "[redacted-wallet-1]",
-   "[\"bankrdex/HOODIE\"]",
-   "[redacted-wallet-2]",
-   "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
-   "[redacted-wallet-3]",
-   "[\"ZAODEVZ/zabalgames\"]",
-   "[redacted-wallet-4]",
    "[\"BrandonDucar/proof-drop-zabal\"]",
+   "[redacted-wallet-2]",
+   "[\"Earnwithalee7890/x402-conduit\"]",
+   "[redacted-wallet-3]",
+   "[\"bankrdex/HOODIE\"]",
+   "[redacted-wallet-4]",
+   "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
    "[redacted-wallet-5]",
-   "[\"Earnwithalee7890/x402-conduit\"]"
+   "[\"ZAODEVZ/zabalgames\"]"
   ],
   "zabal:builds:track": [
    "BrandonDucar/proof-drop-zabal",
@@ -1308,33 +1308,33 @@
    "17"
   ],
   "zabal:subs:bystatus:approved": [
-   "31",
-   "32",
-   "22",
-   "28",
-   "5",
-   "8",
-   "9",
-   "21",
-   "23",
-   "14",
-   "15",
    "17",
-   "26",
-   "27",
-   "30",
-   "10",
-   "24",
-   "25",
-   "33",
    "6",
-   "7",
-   "11",
-   "12",
-   "13",
+   "9",
+   "10",
    "19",
    "20",
-   "29"
+   "21",
+   "22",
+   "26",
+   "29",
+   "30",
+   "12",
+   "14",
+   "15",
+   "23",
+   "25",
+   "27",
+   "32",
+   "33",
+   "13",
+   "24",
+   "28",
+   "31",
+   "5",
+   "7",
+   "8",
+   "11"
   ],
   "zabal:subs:bystatus:draft": [
    "16",
@@ -1424,7 +1424,7 @@
    "1798128735602"
   ]
  },
- "generated": "2026-12-25T12:20:48.895Z",
+ "generated": "2026-12-26T11:45:20.652Z",
  "ok": true,
  "prefix": null,
  "redacted": {
@@ -1436,7 +1436,6 @@
    "zabal:builds:fid": 1,
    "zabal:game:addr": 1,
    "zabal:joins": 1,
-   "zabal:present:": 1,
    "zg:bonfire:": 1
   },
   "keys_kept": 60,
@@ -1448,7 +1447,7 @@
  "types": {
   "hash": 11,
   "list": 2,
-  "set": 12,
+  "set": 11,
   "string": 35,
   "zset": 9
  }
