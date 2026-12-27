@@ -298,7 +298,7 @@
       "color": "zabal",
       "status": "open",
       "repo": "https://github.com/ZAODEVZ/ZAOfractal",
-      "live": "https://zaofractal.vercel.app",
+      "live": "https://zaofractal-alpha.vercel.app",
       "spec_url": "https://github.com/ZAODEVZ/ZAOfractal",
       "spec_label": "Repo"
     },
@@ -342,7 +342,6 @@
       "color": "orange",
       "status": "open",
       "repo": "https://github.com/bettercallzaal/zabalartsubmission",
-      "live": "https://zabalartsubmission.vercel.app",
       "spec_url": "https://github.com/bettercallzaal/zabalartsubmission",
       "spec_label": "Repo"
     },
@@ -429,7 +428,7 @@
       "color": "orange",
       "status": "open",
       "repo": "https://github.com/bettercallzaal/Aurdour",
-      "live": "https://aurdour.vercel.app",
+      "live": "https://dj.thezao.com",
       "spec_url": "https://github.com/bettercallzaal/Aurdour",
       "spec_label": "Repo"
     },
@@ -822,21 +821,6 @@
       "spec_label": "Repo"
     },
     {
-      "id": "58",
-      "name": "$Loanz Platform",
-      "brand": "The ZAO",
-      "maturity": "working",
-      "adopt_type": "EXTEND",
-      "description": "A loans / lending platform experiment ($Loanz).",
-      "ship_next": "Add a clear flow for one loan type.",
-      "color": "zabal",
-      "status": "open",
-      "repo": "https://github.com/bettercallzaal/loanz-platform-1",
-      "live": "https://loanz-platform-1.vercel.app",
-      "spec_url": "https://github.com/bettercallzaal/loanz-platform-1",
-      "spec_label": "Repo"
-    },
-    {
       "id": "59",
       "name": "ZABAL Newsletter",
       "brand": "The ZAO",
@@ -862,7 +846,6 @@
       "color": "zabal",
       "status": "open",
       "repo": "https://github.com/bettercallzaal/zaaltimelinev1.1",
-      "live": "https://zaaltimelinev1-1.vercel.app",
       "spec_url": "https://github.com/bettercallzaal/zaaltimelinev1.1",
       "spec_label": "Repo"
     },
