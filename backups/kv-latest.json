@@ -44,6 +44,7 @@
    "9"
   ],
   "zabal:activity:v1": [
+   "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xc34faae2be07ba07271421af712c3bc6ac71eb18\",\"ts\":1798385687495}",
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xb62c27bfcef3e3b57506edc60fde01d893a61f32\",\"ts\":1798288952432}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x92a8ab1717a6cbb4cb1b95c1a318510dd80a3653\",\"ts\":1798111778205}",
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x5747190a9ac5f4bd26be5d6a1ec1f53ec879ef97\",\"ts\":1797951526879}",
@@ -92,20 +93,19 @@
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x1b03b5c6569f1f3e6c0c11dc1af38bfd07782d8a\",\"ts\":1788963020469}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xb59d6292642b09633fc69bebde0df5343a23a502\",\"ts\":1788960401179}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xa9d8dddd0c042d9c9668039e75748c36218333b5\",\"ts\":1788626494974}",
-   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xed9b02892f4aa25af847a37a90a2c0c92e12158c\",\"ts\":1788438155946}",
-   "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xe0516c9c8fbc5f23902a7312cb32b6313ae60ba7\",\"ts\":1788275500991}"
+   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xed9b02892f4aa25af847a37a90a2c0c92e12158c\",\"ts\":1788438155946}"
   ],
   "zabal:builds": [
    "[redacted-wallet-1]",
-   "[\"Earnwithalee7890/x402-conduit\"]",
-   "[redacted-wallet-2]",
-   "[\"bankrdex/HOODIE\"]",
-   "[redacted-wallet-3]",
    "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
-   "[redacted-wallet-4]",
+   "[redacted-wallet-2]",
    "[\"ZAODEVZ/zabalgames\"]",
+   "[redacted-wallet-3]",
+   "[\"BrandonDucar/proof-drop-zabal\"]",
+   "[redacted-wallet-4]",
+   "[\"Earnwithalee7890/x402-conduit\"]",
    "[redacted-wallet-5]",
-   "[\"BrandonDucar/proof-drop-zabal\"]"
+   "[\"bankrdex/HOODIE\"]"
   ],
   "zabal:builds:track": [
    "BrandonDucar/proof-drop-zabal",
@@ -330,7 +330,7 @@
    "516505",
    "31",
    "1321999",
-   "78",
+   "81",
    "635889",
    "86"
   ],
@@ -1338,34 +1338,34 @@
    "17"
   ],
   "zabal:subs:bystatus:approved": [
-   "7",
-   "11",
+   "15",
+   "27",
+   "29",
+   "5",
    "12",
+   "13",
+   "20",
+   "21",
+   "26",
+   "28",
+   "32",
+   "34",
    "17",
    "19",
-   "20",
    "22",
-   "24",
-   "26",
-   "15",
-   "28",
-   "29",
-   "31",
-   "32",
-   "33",
-   "5",
-   "6",
-   "25",
-   "14",
-   "8",
-   "9",
-   "10",
-   "13",
-   "21",
    "23",
-   "27",
    "30",
-   "34"
+   "33",
+   "7",
+   "8",
+   "10",
+   "11",
+   "24",
+   "25",
+   "31",
+   "6",
+   "9",
+   "14"
   ],
   "zabal:subs:bystatus:draft": [
    "16",
@@ -1373,9 +1373,9 @@
    "3"
   ],
   "zabal:subs:bystatus:pending": [
+   "4",
    "1",
-   "2",
-   "4"
+   "2"
   ],
   "zabal:subs:counter": 34,
   "zabal:subs:drafts": [
@@ -1457,7 +1457,7 @@
    "1798333762763"
   ]
  },
- "generated": "2026-12-27T11:52:29.752Z",
+ "generated": "2026-12-28T14:29:34.856Z",
  "ok": true,
  "prefix": null,
  "redacted": {
