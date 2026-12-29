@@ -44,6 +44,7 @@
    "9"
   ],
   "zabal:activity:v1": [
+   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x9666a901ef691ec2eadbf0c8ab92de4ea26f3a8b\",\"ts\":1798476366413}",
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xc34faae2be07ba07271421af712c3bc6ac71eb18\",\"ts\":1798385687495}",
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xb62c27bfcef3e3b57506edc60fde01d893a61f32\",\"ts\":1798288952432}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x92a8ab1717a6cbb4cb1b95c1a318510dd80a3653\",\"ts\":1798111778205}",
@@ -92,20 +93,19 @@
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x350831d613447a323932d03e15e996072d79b86c\",\"ts\":1789150507533}",
    "{\"fid\":1321999,\"username\":\"xcu\",\"pfpUrl\":\"https://res.cloudinary.com/base-app/image/upload/f_auto/v1763150028/41775ea6-f382-45e0-aac0-71d8af6051c2.jpg\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0x1b03b5c6569f1f3e6c0c11dc1af38bfd07782d8a\",\"ts\":1788963020469}",
    "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xb59d6292642b09633fc69bebde0df5343a23a502\",\"ts\":1788960401179}",
-   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xa9d8dddd0c042d9c9668039e75748c36218333b5\",\"ts\":1788626494974}",
-   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xed9b02892f4aa25af847a37a90a2c0c92e12158c\",\"ts\":1788438155946}"
+   "{\"fid\":635889,\"username\":\"eth3\",\"pfpUrl\":\"https://imagedelivery.net/BXluQx4ige9GuW0Ia56BHw/d9342b00-9261-44e3-fe2f-6fba2761fb00/original\",\"action\":\"cast\",\"target\":\"top-cta\",\"castHash\":\"0xa9d8dddd0c042d9c9668039e75748c36218333b5\",\"ts\":1788626494974}"
   ],
   "zabal:builds": [
    "[redacted-wallet-1]",
-   "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
-   "[redacted-wallet-2]",
-   "[\"ZAODEVZ/zabalgames\"]",
-   "[redacted-wallet-3]",
    "[\"BrandonDucar/proof-drop-zabal\"]",
-   "[redacted-wallet-4]",
+   "[redacted-wallet-2]",
    "[\"Earnwithalee7890/x402-conduit\"]",
+   "[redacted-wallet-3]",
+   "[\"bankrdex/HOODIE\"]",
+   "[redacted-wallet-4]",
+   "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
    "[redacted-wallet-5]",
-   "[\"bankrdex/HOODIE\"]"
+   "[\"ZAODEVZ/zabalgames\"]"
   ],
   "zabal:builds:track": [
    "BrandonDucar/proof-drop-zabal",
@@ -143,11 +143,11 @@
    "{\"id\":\"ghostmintops:poidh\",\"source\":\"poidh\",\"builder\":{\"handle\":\"ghostmintops\",\"fid\":1477142},\"project\":\"poidh\",\"url\":\"https://poidh.xyz/base/bounty/1249\",\"repo\":null,\"note\":\"I just submitted a claim on @zaal's poidh bounty ZABAL Gamez Open Pot \ud83d\udcf8\",\"castHash\":\"0x9bf70d9f586f054198468ce9244dc72bad636e56\",\"ts\":1782958724567}"
   ],
   "zabal:intake:poidh:seen": [
+   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
+   "0xdd5926067007d112f02d9e767e7f05c27eb0956c",
    "0x1f02ece4180c862776f9783ebb9a77440fd36c26",
    "0x699e2ec92b0f93b6b7cd1b9f18612a82424ea011",
-   "0x96ae587b13bce348baba32cdd171b378ce102c60",
-   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
-   "0xdd5926067007d112f02d9e767e7f05c27eb0956c"
+   "0x96ae587b13bce348baba32cdd171b378ce102c60"
   ],
   "zabal:live:notif-seq": 17,
   "zabal:scores:v1": [
@@ -332,7 +332,7 @@
    "1321999",
    "81",
    "635889",
-   "86"
+   "89"
   ],
   "zabal:sub:v1:1": {
    "answer": "E2E test draft from the build terminal - safe to reject.",
@@ -1338,39 +1338,39 @@
    "17"
   ],
   "zabal:subs:bystatus:approved": [
-   "15",
-   "27",
-   "29",
-   "5",
-   "12",
-   "13",
-   "20",
-   "21",
-   "26",
-   "28",
-   "32",
+   "25",
    "34",
+   "8",
+   "13",
    "17",
-   "19",
-   "22",
-   "23",
+   "20",
+   "26",
    "30",
    "33",
-   "7",
-   "8",
-   "10",
-   "11",
-   "24",
-   "25",
-   "31",
    "6",
    "9",
-   "14"
+   "14",
+   "22",
+   "27",
+   "31",
+   "10",
+   "12",
+   "15",
+   "28",
+   "29",
+   "32",
+   "5",
+   "7",
+   "11",
+   "19",
+   "21",
+   "23",
+   "24"
   ],
   "zabal:subs:bystatus:draft": [
+   "3",
    "16",
-   "18",
-   "3"
+   "18"
   ],
   "zabal:subs:bystatus:pending": [
    "4",
@@ -1457,7 +1457,7 @@
    "1798333762763"
   ]
  },
- "generated": "2026-12-28T14:29:34.856Z",
+ "generated": "2026-12-29T13:39:39.853Z",
  "ok": true,
  "prefix": null,
  "redacted": {
@@ -1469,7 +1469,7 @@
    "zabal:builds:fid": 1,
    "zabal:game:addr": 1,
    "zabal:joins": 1,
-   "zabal:present:": 1,
+   "zabal:present:": 2,
    "zg:bonfire:": 1
   },
   "keys_kept": 61,
@@ -1481,7 +1481,7 @@
  "types": {
   "hash": 11,
   "list": 2,
-  "set": 12,
+  "set": 13,
   "string": 36,
   "zset": 9
  }
