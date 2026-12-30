@@ -1,5 +1,5 @@
 {
- "count": 61,
+ "count": 66,
  "data": {
   "qv:tally:artist": [
    "19",
@@ -108,14 +108,14 @@
    "[\"ZAODEVZ/zabalgames\"]"
   ],
   "zabal:builds:track": [
+   "bankrdex/HOODIE",
+   "artist",
    "BrandonDucar/proof-drop-zabal",
    "builder",
    "Earnwithalee7890/x402-conduit",
    "builder",
    "ZAODEVZ/zabalgames",
-   "builder",
-   "bankrdex/HOODIE",
-   "artist"
+   "builder"
   ],
   "zabal:commentlikes:v1:recordings/9": [
    "mqdz6tcg-f5k",
@@ -143,11 +143,11 @@
    "{\"id\":\"ghostmintops:poidh\",\"source\":\"poidh\",\"builder\":{\"handle\":\"ghostmintops\",\"fid\":1477142},\"project\":\"poidh\",\"url\":\"https://poidh.xyz/base/bounty/1249\",\"repo\":null,\"note\":\"I just submitted a claim on @zaal's poidh bounty ZABAL Gamez Open Pot \ud83d\udcf8\",\"castHash\":\"0x9bf70d9f586f054198468ce9244dc72bad636e56\",\"ts\":1782958724567}"
   ],
   "zabal:intake:poidh:seen": [
-   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
-   "0xdd5926067007d112f02d9e767e7f05c27eb0956c",
    "0x1f02ece4180c862776f9783ebb9a77440fd36c26",
    "0x699e2ec92b0f93b6b7cd1b9f18612a82424ea011",
-   "0x96ae587b13bce348baba32cdd171b378ce102c60"
+   "0x96ae587b13bce348baba32cdd171b378ce102c60",
+   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
+   "0xdd5926067007d112f02d9e767e7f05c27eb0956c"
   ],
   "zabal:live:notif-seq": 17,
   "zabal:scores:v1": [
@@ -1094,11 +1094,151 @@
    "ts": 1798333762763,
    "updatedTs": 1798333762763
   },
+  "zabal:sub:v1:35": {
+   "answer": "Find idle, clicker and incremental games by play style. Free Idle Games brings together 35 ZenTao Studio originals and third-party games you can play in your browser without downloading anything or creating a site account.",
+   "attachments": [],
+   "consent": true,
+   "email": "[redacted-email-17]",
+   "fid": null,
+   "fields": {
+    "builderName": "ZenTao Studio",
+    "demoUrl": "https://www.freeidlegames.com/",
+    "description": "Find idle, clicker and incremental games by play style. Free Idle Games brings together 35 ZenTao Studio originals and third-party games you can play in your browser without downloading anything or creating a site account.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "Free Idle Games",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "35",
+   "kind": "project",
+   "pfp": null,
+   "project": "Free Idle Games",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798587102703,
+   "updatedTs": 1798587102703
+  },
+  "zabal:sub:v1:36": {
+   "answer": "Tiny Ride is the official home of Desk Rally, a free tabletop racing game. Steer a mouse in a red roadster across the table on the way to a picnic.",
+   "attachments": [],
+   "consent": true,
+   "email": "[redacted-email-17]",
+   "fid": null,
+   "fields": {
+    "builderName": "Tiny Ride",
+    "demoUrl": "https://tinyride.online/",
+    "description": "Tiny Ride is the official home of Desk Rally, a free tabletop racing game. Steer a mouse in a red roadster across the table on the way to a picnic.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "Tiny Ride",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "36",
+   "kind": "project",
+   "pfp": null,
+   "project": "Tiny Ride",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798587139635,
+   "updatedTs": 1798587139635
+  },
+  "zabal:sub:v1:37": {
+   "answer": "Base Demolish is an independent browser game about finding structural weak points. Pick a supporting beam, aim the cannon and try to bring down a robot fort in one shot.",
+   "attachments": [],
+   "consent": true,
+   "email": "[redacted-email-17]",
+   "fid": null,
+   "fields": {
+    "builderName": "Base Demolish",
+    "demoUrl": "https://basedemolish.com/",
+    "description": "Base Demolish is an independent browser game about finding structural weak points. Pick a supporting beam, aim the cannon and try to bring down a robot fort in one shot.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "Base Demolish",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "37",
+   "kind": "project",
+   "pfp": null,
+   "project": "Base Demolish",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798587155785,
+   "updatedTs": 1798587155785
+  },
+  "zabal:sub:v1:38": {
+   "answer": "Rove Mild is a scenic driving game without a timer or finish line. Choose from seven vehicles and explore five regions at your own pace in the browser.",
+   "attachments": [],
+   "consent": true,
+   "email": "[redacted-email-17]",
+   "fid": null,
+   "fields": {
+    "builderName": "Rove Mild",
+    "demoUrl": "https://rovemild.com/",
+    "description": "Rove Mild is a scenic driving game without a timer or finish line. Choose from seven vehicles and explore five regions at your own pace in the browser.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "Rove Mild",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "38",
+   "kind": "project",
+   "pfp": null,
+   "project": "Rove Mild",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798587164111,
+   "updatedTs": 1798587164111
+  },
+  "zabal:sub:v1:39": {
+   "answer": "Mars Birds is a pocket-sized bird farm that lives inside Telegram. Spend your first 1,000 silver coins on a bird, leave it to lay eggs and check in later to sell the eggs for game coins. Storage eventually fills up, so clearing the nest matters as much as growing the flock. Free to start, with optional purchases. The demo opens a Telegram invitation link that may reward the inviter in-game.",
+   "attachments": [],
+   "consent": true,
+   "email": "[redacted-email-18]",
+   "fid": null,
+   "fields": {
+    "builderName": "Mars Birds Team",
+    "demoUrl": "https://t.me/MarsBirdsBot?start=MBB74FE59E10",
+    "description": "Mars Birds is a pocket-sized bird farm that lives inside Telegram. Spend your first 1,000 silver coins on a bird, leave it to lay eggs and check in later to sell the eggs for game coins. Storage eventually fills up, so clearing the nest matters as much as growing the flock. Free to start, with optional purchases. The demo opens a Telegram invitation link that may reward the inviter in-game.",
+    "helpWanted": "",
+    "mediaUrl": "https://vqwtanudlrjkhzvfyokt.supabase.co/storage/v1/object/public/Jovi-LT/eltree/bc765dac-5e4c-4fc5-bb2b-6c4d72ce48c6/tile-1798564595478.jpg",
+    "project": "Mars Birds",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "39",
+   "kind": "project",
+   "pfp": null,
+   "project": "Mars Birds",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798613140444,
+   "updatedTs": 1798613140444
+  },
   "zabal:sub:v1:4": {
    "answer": "i created an app that makes onboarding onto web3 simple,i did this because in my country Zambia,the people are skeptical about the blockchain and have negative ideas towards it or scams and so i built this gateway to onboard artists from my country and also globally for anyone who has little to no understanding of web3,crypto etc.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email-17]",
+   "email": "[redacted-email-19]",
    "fid": null,
    "fields": {
     "builderName": "n3mesis",
@@ -1184,7 +1324,7 @@
    "answer": "A visual add for Zabal Gamez",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email-18]",
+   "email": "[redacted-email-20]",
    "fid": null,
    "fields": {
     "builderName": "IMan Afrikah",
@@ -1212,7 +1352,7 @@
    "answer": "TayDex is a creator-first, non-custodial prediction market on Base using USDC. Anyone can inspect three active sourced markets now; eligible 18+ users can sign in, read the auditable rule, deadline and source, then review a $1 quote. It is early: 0 verified independent traders. We built a creator format that turns one falsifiable question into a rule plus a polished vertical short. No token, giveaway, fake volume or traction claim. Trading can lose the full amount.",
    "attachments": [],
    "consent": true,
-   "email": "[redacted-email-19]",
+   "email": "[redacted-email-21]",
    "fid": null,
    "fields": {
     "builderName": "Halit Tayyar / @taydexfun",
@@ -1320,7 +1460,17 @@
    "33",
    "1798128735602",
    "34",
-   "1798333762763"
+   "1798333762763",
+   "35",
+   "1798587102703",
+   "36",
+   "1798587139635",
+   "37",
+   "1798587155785",
+   "38",
+   "1798587164111",
+   "39",
+   "1798613140444"
   ],
   "zabal:subs:byhandle:breadcoop": [
    "13"
@@ -1338,46 +1488,51 @@
    "17"
   ],
   "zabal:subs:bystatus:approved": [
-   "25",
-   "34",
-   "8",
-   "13",
-   "17",
-   "20",
-   "26",
-   "30",
-   "33",
-   "6",
-   "9",
-   "14",
-   "22",
-   "27",
-   "31",
-   "10",
    "12",
-   "15",
-   "28",
-   "29",
-   "32",
-   "5",
-   "7",
-   "11",
+   "22",
+   "26",
+   "20",
+   "17",
    "19",
    "21",
+   "33",
+   "6",
+   "11",
+   "30",
+   "34",
+   "36",
+   "14",
+   "15",
+   "29",
+   "32",
+   "35",
+   "37",
+   "39",
    "23",
-   "24"
+   "28",
+   "31",
+   "38",
+   "5",
+   "10",
+   "13",
+   "24",
+   "27",
+   "9",
+   "25",
+   "7",
+   "8"
   ],
   "zabal:subs:bystatus:draft": [
-   "3",
    "16",
-   "18"
+   "18",
+   "3"
   ],
   "zabal:subs:bystatus:pending": [
-   "4",
    "1",
-   "2"
+   "2",
+   "4"
   ],
-  "zabal:subs:counter": 34,
+  "zabal:subs:counter": 39,
   "zabal:subs:drafts": [
    "3",
    "1784862501183",
@@ -1454,25 +1609,35 @@
    "33",
    "1798128735602",
    "34",
-   "1798333762763"
+   "1798333762763",
+   "35",
+   "1798587102703",
+   "36",
+   "1798587139635",
+   "37",
+   "1798587155785",
+   "38",
+   "1798587164111",
+   "39",
+   "1798613140444"
   ]
  },
- "generated": "2026-12-29T13:39:39.853Z",
+ "generated": "2026-12-30T12:55:33.889Z",
  "ok": true,
  "prefix": null,
  "redacted": {
-  "emails_redacted": 23,
-  "fields_stripped": 133,
+  "emails_redacted": 28,
+  "fields_stripped": 153,
   "keys_dropped": {
    ":voters:": 1,
    "qv:ballots:": 3,
    "zabal:builds:fid": 1,
    "zabal:game:addr": 1,
    "zabal:joins": 1,
-   "zabal:present:": 2,
+   "zabal:present:": 1,
    "zg:bonfire:": 1
   },
-  "keys_kept": 61,
+  "keys_kept": 66,
   "note": "This repository is public. Per-voter ballots, auth tokens/nonces, wallets and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
   "referrals_stripped": 0,
   "wallets_masked": 5
@@ -1481,8 +1646,8 @@
  "types": {
   "hash": 11,
   "list": 2,
-  "set": 13,
-  "string": 36,
+  "set": 12,
+  "string": 41,
   "zset": 9
  }
 }
