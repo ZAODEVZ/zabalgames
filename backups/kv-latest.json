@@ -1,5 +1,5 @@
 {
- "count": 66,
+ "count": 69,
  "data": {
   "qv:tally:artist": [
    "19",
@@ -97,25 +97,25 @@
   ],
   "zabal:builds": [
    "[redacted-wallet-1]",
-   "[\"BrandonDucar/proof-drop-zabal\"]",
-   "[redacted-wallet-2]",
-   "[\"Earnwithalee7890/x402-conduit\"]",
-   "[redacted-wallet-3]",
    "[\"bankrdex/HOODIE\"]",
-   "[redacted-wallet-4]",
+   "[redacted-wallet-2]",
    "[\"CBOWCRYPTEX/new-mini-app-quickstart\"]",
+   "[redacted-wallet-3]",
+   "[\"ZAODEVZ/zabalgames\"]",
+   "[redacted-wallet-4]",
+   "[\"BrandonDucar/proof-drop-zabal\"]",
    "[redacted-wallet-5]",
-   "[\"ZAODEVZ/zabalgames\"]"
+   "[\"Earnwithalee7890/x402-conduit\"]"
   ],
   "zabal:builds:track": [
-   "bankrdex/HOODIE",
-   "artist",
    "BrandonDucar/proof-drop-zabal",
    "builder",
    "Earnwithalee7890/x402-conduit",
    "builder",
    "ZAODEVZ/zabalgames",
-   "builder"
+   "builder",
+   "bankrdex/HOODIE",
+   "artist"
   ],
   "zabal:commentlikes:v1:recordings/9": [
    "mqdz6tcg-f5k",
@@ -143,11 +143,11 @@
    "{\"id\":\"ghostmintops:poidh\",\"source\":\"poidh\",\"builder\":{\"handle\":\"ghostmintops\",\"fid\":1477142},\"project\":\"poidh\",\"url\":\"https://poidh.xyz/base/bounty/1249\",\"repo\":null,\"note\":\"I just submitted a claim on @zaal's poidh bounty ZABAL Gamez Open Pot \ud83d\udcf8\",\"castHash\":\"0x9bf70d9f586f054198468ce9244dc72bad636e56\",\"ts\":1782958724567}"
   ],
   "zabal:intake:poidh:seen": [
+   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
+   "0xdd5926067007d112f02d9e767e7f05c27eb0956c",
    "0x1f02ece4180c862776f9783ebb9a77440fd36c26",
    "0x699e2ec92b0f93b6b7cd1b9f18612a82424ea011",
-   "0x96ae587b13bce348baba32cdd171b378ce102c60",
-   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
-   "0xdd5926067007d112f02d9e767e7f05c27eb0956c"
+   "0x96ae587b13bce348baba32cdd171b378ce102c60"
   ],
   "zabal:live:notif-seq": 17,
   "zabal:scores:v1": [
@@ -1263,6 +1263,90 @@
    "ts": 1784909644589,
    "updatedTs": 1784909898390
   },
+  "zabal:sub:v1:40": {
+   "answer": "BeatCombo is a free rhythm game and chart editor for desktop browsers. Play a chart on four or seven keys, then try placing your own notes against a track you have permission to use. The editor lets you test a pattern as you build it.",
+   "attachments": [],
+   "consent": true,
+   "email": null,
+   "fid": null,
+   "fields": {
+    "builderName": "BeatCombo",
+    "demoUrl": "https://www.beatcombo.com/",
+    "description": "BeatCombo is a free rhythm game and chart editor for desktop browsers. Play a chart on four or seven keys, then try placing your own notes against a track you have permission to use. The editor lets you test a pattern as you build it.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "BeatCombo",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "40",
+   "kind": "project",
+   "pfp": null,
+   "project": "BeatCombo",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798719961145,
+   "updatedTs": 1798719961145
+  },
+  "zabal:sub:v1:41": {
+   "answer": "In Coovert Ops on Pigeon Agents Online, one pigeon is a spy. As the agent, peck at crumbs and copy the flock to avoid detection. On the other side, watch for a bird that breaks the pattern. Play alone or with friends in a browser.",
+   "attachments": [],
+   "consent": true,
+   "email": null,
+   "fid": null,
+   "fields": {
+    "builderName": "Pigeon Agents Online",
+    "demoUrl": "https://pigeonagents.online/",
+    "description": "In Coovert Ops on Pigeon Agents Online, one pigeon is a spy. As the agent, peck at crumbs and copy the flock to avoid detection. On the other side, watch for a bird that breaks the pattern. Play alone or with friends in a browser.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "Coovert Ops",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "41",
+   "kind": "project",
+   "pfp": null,
+   "project": "Coovert Ops",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798720179333,
+   "updatedTs": 1798720179333
+  },
+  "zabal:sub:v1:42": {
+   "answer": "We built Doodara for adults who want to make illustrated stories with children. Start with a story idea, choose an age range, language and illustration style, and read the AI-generated pages together in your browser. Watercolor stories are free for personal use, with paid options available.",
+   "attachments": [],
+   "consent": true,
+   "email": null,
+   "fid": null,
+   "fields": {
+    "builderName": "Doodara Team",
+    "demoUrl": "https://www.doodara.com/",
+    "description": "We built Doodara for adults who want to make illustrated stories with children. Start with a story idea, choose an age range, language and illustration style, and read the AI-generated pages together in your browser. Watercolor stories are free for personal use, with paid options available.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "Doodara",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "42",
+   "kind": "project",
+   "pfp": null,
+   "project": "Doodara",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798722668612,
+   "updatedTs": 1798722668612
+  },
   "zabal:sub:v1:5": {
    "answer": "[QA TEST - please delete] A short pixel-art animation loop made for the ZABAL Gamez test pass, checking the submit flow end to end. EDITED via Test 5 status page.",
    "attachments": [],
@@ -1470,7 +1554,13 @@
    "38",
    "1798587164111",
    "39",
-   "1798613140444"
+   "1798613140444",
+   "40",
+   "1798719961145",
+   "41",
+   "1798720179333",
+   "42",
+   "1798722668612"
   ],
   "zabal:subs:byhandle:breadcoop": [
    "13"
@@ -1489,50 +1579,53 @@
   ],
   "zabal:subs:bystatus:approved": [
    "12",
-   "22",
-   "26",
+   "35",
+   "38",
+   "8",
+   "42",
    "20",
-   "17",
-   "19",
-   "21",
+   "23",
    "33",
-   "6",
-   "11",
+   "36",
+   "40",
+   "21",
+   "22",
+   "24",
+   "28",
    "30",
    "34",
-   "36",
-   "14",
-   "15",
+   "11",
    "29",
-   "32",
-   "35",
-   "37",
-   "39",
-   "23",
-   "28",
    "31",
-   "38",
+   "39",
+   "19",
+   "37",
+   "41",
    "5",
-   "10",
-   "13",
-   "24",
-   "27",
    "9",
    "25",
-   "7",
-   "8"
+   "26",
+   "14",
+   "15",
+   "27",
+   "32",
+   "10",
+   "13",
+   "17",
+   "6",
+   "7"
   ],
   "zabal:subs:bystatus:draft": [
-   "16",
    "18",
-   "3"
+   "3",
+   "16"
   ],
   "zabal:subs:bystatus:pending": [
    "1",
    "2",
    "4"
   ],
-  "zabal:subs:counter": 39,
+  "zabal:subs:counter": 42,
   "zabal:subs:drafts": [
    "3",
    "1784862501183",
@@ -1619,25 +1712,31 @@
    "38",
    "1798587164111",
    "39",
-   "1798613140444"
+   "1798613140444",
+   "40",
+   "1798719961145",
+   "41",
+   "1798720179333",
+   "42",
+   "1798722668612"
   ]
  },
- "generated": "2026-12-30T12:55:33.889Z",
+ "generated": "2026-12-31T13:13:45.175Z",
  "ok": true,
  "prefix": null,
  "redacted": {
   "emails_redacted": 28,
-  "fields_stripped": 153,
+  "fields_stripped": 165,
   "keys_dropped": {
    ":voters:": 1,
    "qv:ballots:": 3,
+   "rl:": 2,
    "zabal:builds:fid": 1,
    "zabal:game:addr": 1,
    "zabal:joins": 1,
-   "zabal:present:": 1,
    "zg:bonfire:": 1
   },
-  "keys_kept": 66,
+  "keys_kept": 69,
   "note": "This repository is public. Per-voter ballots, auth tokens/nonces, wallets and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
   "referrals_stripped": 0,
   "wallets_masked": 5
@@ -1646,8 +1745,8 @@
  "types": {
   "hash": 11,
   "list": 2,
-  "set": 12,
-  "string": 41,
+  "set": 11,
+  "string": 46,
   "zset": 9
  }
 }
