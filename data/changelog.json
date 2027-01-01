@@ -10,6 +10,16 @@
   },
   "entries": [
     {
+      "date": "2027-01-01",
+      "title": "Season 1 is done, Season 2 is coming",
+      "type": "feat",
+      "description": "The homepage now looks ahead to Season 2, with one place to say you are ready. Everything from Season 1 lives on one page: the champions, results, workshops, projects and the Finals. Pages that only asked people to join Season 1 now redirect.",
+      "links": [
+        { "label": "Season 1", "url": "/season-1" },
+        { "label": "I'm ready", "url": "/lead" }
+      ]
+    },
+    {
       "date": "2026-07-01",
       "title": "July submissions land automatically - any IP, three tracks",
       "type": "feat",

@@ -3,296 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lead a Workshop - ZABAL Gamez Season 1</title>
-  <meta name="description" content="Workshop leads record one session on their specialty. Empire Builder, agents, Claude Code, tokens, governance, music infra. Cast credit + a spot on the ZABAL Gamez team.">
+  <title>Ready for Season 2? - ZABAL Gamez</title>
+  <meta name="description" content="Season 2 of ZABAL Gamez is coming. Put your name down to build, teach or mentor and we will tell you when there are dates.">
   <link rel="canonical" href="https://zabalgamez.com/lead">
-  <meta property="og:title" content="Lead a Workshop - ZABAL Gamez Season 1">
-  <meta property="og:description" content="One recorded session on what you know. Cast credit + a spot on the team.">
+  <meta property="og:title" content="Ready for Season 2? - ZABAL Gamez">
+  <meta property="og:description" content="Season 2 of ZABAL Gamez is coming. Put your name down to build, teach or mentor and we will tell you when there are dates.">
   <meta property="og:url" content="https://zabalgamez.com/lead">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZABAL Gamez">
   <meta property="og:image" content="https://zabalgamez.com/assets/embed-card-gamez.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="800">
   <meta property="og:image:alt" content="ZABAL Gamez">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://zabalgamez.com/assets/embed-card-gamez.png","button":{"title":"Lead a workshop","action":{"type":"launch_miniapp","name":"ZABAL Gamez","url":"https://zabalgamez.com/lead","splashImageUrl":"https://zabalgamez.com/assets/logo-gamez.png","splashBackgroundColor":"#070709"}}}'>
-  <meta name="fc:frame" content='{"version":"1","imageUrl":"https://zabalgamez.com/assets/embed-card-gamez.png","button":{"title":"Lead a workshop","action":{"type":"launch_miniapp","name":"ZABAL Gamez","url":"https://zabalgamez.com/lead","splashImageUrl":"https://zabalgamez.com/assets/logo-gamez.png","splashBackgroundColor":"#070709"}}}'>
+  <meta name="twitter:site" content="@bettercallzaal">
+  <meta name="twitter:creator" content="@bettercallzaal">
+  <meta name="twitter:title" content="Ready for Season 2? - ZABAL Gamez">
+  <meta name="twitter:description" content="Season 2 of ZABAL Gamez is coming. Put your name down to build, teach or mentor and we will tell you when there are dates.">
+  <meta name="twitter:image" content="https://zabalgamez.com/assets/embed-card-gamez.png">
+  <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://zabalgamez.com/assets/embed-card-gamez.png","button":{"title":"Ready for Season 2","action":{"type":"launch_miniapp","name":"ZABAL Gamez","url":"https://zabalgamez.com/lead","splashImageUrl":"https://zabalgamez.com/assets/logo-gamez.png","splashBackgroundColor":"#070709"}}}'>
+  <meta name="fc:frame" content='{"version":"1","imageUrl":"https://zabalgamez.com/assets/embed-card-gamez.png","button":{"title":"Ready for Season 2","action":{"type":"launch_miniapp","name":"ZABAL Gamez","url":"https://zabalgamez.com/lead","splashImageUrl":"https://zabalgamez.com/assets/logo-gamez.png","splashBackgroundColor":"#070709"}}}'>
+
   <link rel="icon" type="image/png" href="/assets/icon.png">
   <meta name="theme-color" content="#070709">
   <link rel="apple-touch-icon" href="/assets/icon.png">
   <link rel="preconnect" href="https://esm.sh">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
+
   <script type="module" src="/assets/miniapp.js"></script>
-
   <style>
-    /* =====================================================================
-       ARCADE CONTENT POLISH (2026-05-31) - /lead body lifted to the shared
-       arcade design system. Reuses style.css tokens (var(--font-pixel),
-       --glow-*, --r-*, --ease); scoped to this page. Reduced-motion safe.
-       ===================================================================== */
-
-    /* Hero eyebrow -> glowing pixel coin chip (pixel font promoted in style.css) */
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.5rem; line-height: 1.7; letter-spacing: 0.12em;
-      padding: 0.55rem 0.9rem; border-radius: var(--r-pill);
-      border: 1px solid rgba(245,200,66,0.4);
-      background: rgba(245,200,66,0.08);
-      box-shadow: 0 0 18px rgba(245,200,66,0.16);
-    }
-
-    /* Section headings get an arcade coin marker */
-    .section h2 { display: flex; align-items: center; gap: 0.6rem; }
-    .section h2::before {
-      content: ''; width: 10px; height: 10px; flex: none;
-      background: var(--gold); border-radius: 2px;
-      box-shadow: 0 0 10px rgba(245,200,66,0.7);
-    }
-
-    /* Cards + lead-list tiles - neon cyan edge on hover */
-    @media (hover: hover) {
-      .card:hover { border-color: var(--cyan); box-shadow: var(--glow-cyan); }
-    }
-
-    /* Topic tags -> level chips */
-    .tag { transition: border-color 0.18s var(--ease), color 0.18s var(--ease), box-shadow 0.18s var(--ease); }
-    .tag:hover { border-color: var(--cyan); color: var(--text); box-shadow: var(--glow-cyan); }
-
-    /* Embed surround - faint arcade frame glow */
-    .embed-box { box-shadow: inset 0 0 24px rgba(0,229,255,0.05); }
-
-    /* Submit CTA - orange neon on hover */
-    @media (hover: hover) {
-      .btn-primary:hover { box-shadow: 0 0 0 1px rgba(255,107,53,0.5), 0 6px 22px rgba(255,107,53,0.4); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .card:hover, .tag:hover { box-shadow: none; }
-    }
-
-    /* Track selection cards - big, friendly, and clickable */
-    .track-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin-top: 1rem;
-    }
-    @media (max-width: 540px) { .track-cards { grid-template-columns: 1fr; } }
-
-    .track-card {
-      padding: 1.2rem 1rem;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      cursor: pointer;
-      transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
-      text-align: center;
-    }
-    .track-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-    .track-card p { margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
-
-    @media (hover: hover) {
-      .track-card:hover { border-color: var(--text); }
-    }
-
-    .track-card.track-artist { border-left: 4px solid var(--pink); }
-    .track-card.track-builder { border-left: 4px solid var(--zabal); }
-    .track-card.track-creator { border-left: 4px solid var(--cyan); }
-
-    .track-card.track-artist:hover { border-color: var(--pink); box-shadow: var(--glow-pink); }
-    .track-card.track-builder:hover { border-color: var(--zabal); box-shadow: 0 0 16px rgba(213,0,255,0.25); }
-    .track-card.track-creator:hover { border-color: var(--cyan); box-shadow: var(--glow-cyan); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .track-card:hover { box-shadow: none; border-color: var(--border); }
-    }
+    .hero { padding: 40px 0 6px; }
+    .ready-form { max-width: 560px; }
+    .ready-form .btn { min-height: 48px; font-size: 1rem; }
+    .opt { color: var(--text-dim); font-weight: 400; }
   </style>
 </head>
 <body>
 
 <a class="arcade-skip" href="#main">Skip to content</a>
+
 <nav class="arcade-nav" aria-label="Primary">
   <div class="arcade-nav-inner">
     <a href="/" class="arcade-brand" aria-label="ZABAL Gamez home">ZABAL <span class="accent">GAMEZ</span></a>
     <div class="arcade-nav-menu">
-      <a href="/results">Results</a>
+      <a href="/season-1">Season 1</a>
       <a href="/recordings">Recordings</a>
-      <a href="/august">Finals</a>
       <a href="/submissions">Projects</a>
-      <a href="/leaderboard" class="arcade-coin">Standings</a>
+      <a href="/lead" class="arcade-coin">Season 2</a>
     </div>
   </div>
 </nav>
 
 <main id="main">
-
 <div class="container">
 
   <header class="hero">
-    <div class="hero-eyebrow">Season 1 - Join Now</div>
-    <h1>You're in. <span class="accent">Let's get you building.</span></h1>
-    <p class="hero-sub">
-      Pick your lane - artist, builder, or creator. June workshops, July build month, August Finals. Free to join. Any skill level. Work alongside a ZAO mentor.
-    </p>
+    <h1>Ready for <span class="accent">Season 2?</span></h1>
+    <p class="hero-sub">Put your name down. There are no dates yet, and we will tell you when there are.</p>
   </header>
 
   <section class="section">
-    <h2>Pick your lane</h2>
-    <p>Choose which path fits you. Not sure? Pick Builder - mentors help you level up.</p>
-    <div class="track-cards">
-      <div class="track-card track-artist" data-track="artist">
-        <h3>Artist</h3>
-        <p>Musical, visual, or multimedia work. Produce beats, visuals, or designs for the ecosystem.</p>
-      </div>
-      <div class="track-card track-builder" data-track="builder">
-        <h3>Builder</h3>
-        <p>Code, no-code, or tools. Ship apps, bots, contracts, or infrastructure.</p>
-      </div>
-      <div class="track-card track-creator" data-track="creator">
-        <h3>Creator</h3>
-        <p>Content, writing, or distribution. Make videos, posts, clips, or strategy.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>What happens next</h2>
-    <p>After you sign up, you are on the roster. We will reach out within 24 hours in Farcaster DM to confirm your lane and walk you through the June workshops. Attend what fits your schedule, then ship something in July with a ZAO mentor as your partner.</p>
-    <div class="card" style="border-left: 3px solid var(--zabal);">
-      <h3 style="margin-top:0;">Why this matters</h3>
-      <p style="margin-bottom: 0;">The ZAO has run weekly for 100+ weeks straight. You build for a real community that needs tools, keep the repo, and get a 1% ongoing cut of what it earns. No gatekeeping. No exit fee.</p>
-    </div>
-  </section>
-
-
-  <section class="section">
-    <h2>Join the Build-A-Thon</h2>
-    <p>One form, and you are on the roster. Pick your lane above, then fill in your info below. We will reach out in Farcaster DM within 24 hours.</p>
-
-    <form action="https://formspree.io/f/mlgvvoyd" method="POST" style="margin-top: 1.2rem; max-width: 560px;">
-      <input type="hidden" name="form_source" value="zabal-games-lead-page">
+    <form class="ready-form" action="https://formspree.io/f/mlgvvoyd" method="POST">
+      <input type="hidden" name="form_source" value="zabal-gamez-season-2-ready">
+      <input type="hidden" name="src" id="l-src" value="">
       <div class="field">
         <label for="l-name">Your name</label>
-        <input type="text" id="l-name" name="name" placeholder="Your name" required>
+        <input type="text" id="l-name" name="name" autocomplete="name" required>
       </div>
       <div class="field">
         <label for="l-handle">Farcaster or X handle</label>
         <input type="text" id="l-handle" name="handle" placeholder="@yourhandle" required>
       </div>
       <div class="field">
-        <label for="l-track">Your lane</label>
-        <select id="l-track" name="track" required>
-          <option value="">Pick artist, builder, or creator</option>
-          <option value="artist">Artist - musical or visual</option>
-          <option value="builder">Builder - code or tools</option>
-          <option value="creator">Creator - content and distribution</option>
+        <label for="l-email">Email <span class="opt">(optional)</span></label>
+        <input type="email" id="l-email" name="email" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="l-role">I want to</label>
+        <select id="l-role" name="role" required>
+          <option value="build">Make something</option>
+          <option value="teach">Teach a session</option>
+          <option value="mentor">Mentor</option>
+          <option value="sponsor">Sponsor</option>
+          <option value="updates">Just hear about it</option>
         </select>
       </div>
-      <button type="submit" class="btn btn-primary">I'm in</button>
+      <div class="field">
+        <label for="l-track">What you make <span class="opt">(optional)</span></label>
+        <select id="l-track" name="track">
+          <option value="">Pick one</option>
+          <option value="artist">Art or music</option>
+          <option value="builder">Apps, code or tools</option>
+          <option value="creator">Video, writing or community</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">I'm ready</button>
     </form>
   </section>
 
   <section class="section">
-    <h2>What's next</h2>
-    <p>After you submit, check your Farcaster DM for a welcome message. The first June workshop is on the calendar - watch live or catch the recording. No pressure, no cost. Join the <a href="https://farcaster.xyz/~/channel/zabal" target="_blank" rel="noopener">/zabal channel</a> for updates and questions.</p>
-  </section>
-
-  <section class="section">
-    <h2>For the curious</h2>
-    <p>
-      ZABAL Gamez is a 3-month Build-A-Thon for the ZAO ecosystem. June workshops, July open build-a-thon, August Finals. Read the full picture at <a href="/">zabalgamez.com</a> or load the machine-readable context at <a href="/llms.txt">zabalgamez.com/llms.txt</a> (point any AI tool at it).
-    </p>
+    <h2>While you wait</h2>
+    <p>See <a href="/season-1">everything from Season 1</a>, join the <a href="https://farcaster.xyz/~/channel/zabal" target="_blank" rel="noopener">/zabal channel</a>, or get <a href="https://paragraph.com/@thezao" target="_blank" rel="noopener">The ZAO newsletter</a>.</p>
   </section>
 
 </div>
-
 </main>
 
-<footer class="arcade-foot" aria-label="Site directory">
-  <div class="arcade-foot-inner">
-    <div class="arcade-foot-brand">
-      <span class="arcade-foot-logo pixel">ZABAL GAMEZ</span>
-      <p class="arcade-foot-tag">The ZAO's 3-month Build-A-Thon. Season 1 ran June to August 2026 and is complete. Free, open to anyone.</p>
-      <a href="/leaderboard" class="arcade-coin">Standings</a>
-    </div>
-    <nav class="arcade-foot-col" aria-label="Play">
-      <h4>Play</h4>
-      <a href="/">Home</a>
-      <a href="/info.html">All the Details</a>
-      <a href="/#schedule">Schedule</a>
-      <a href="/live.html">Live - What's On Now</a>
-      <a href="/lead.html">Lead a Workshop</a>
-      <a href="/dream-leads.html">Dream Leads</a>
-      <a href="/playbook.html">Playbook</a>
-      <a href="/recaps.html">Session Recaps</a>
-    </nav>
-    <nav class="arcade-foot-col" aria-label="Season">
-      <h4>Season</h4>
-      <a href="/leaderboard">Season Board</a>
-      <a href="/projects.html">Projects</a>
-      <a href="/finals.html">Finals</a>
-      <a href="/finals/live.html">Finals Live</a>
-      <a href="/winners.html">Winners</a>
-      <a href="/spaces.html">Spaces</a>
-    </nav>
-    <nav class="arcade-foot-col" aria-label="Data">
-      <h4>Data</h4>
-      <a href="/streams.html">Streams</a>
-      <a href="/farcaster-batches.html">Farcaster Batches</a>
-      <a href="/graph.html">ZAO Graph</a>
-      <a href="/research.html">Research</a>
-      <a href="/changelog.html">Changelog</a>
-      <a href="/context.html">Context</a>
-      <a href="/p.html">Player Roster</a>
-      <a href="/today.html">Daily Update</a>
-      <a href="/mindful.html">Mindful Moments</a>
-    </nav>
-    <nav class="arcade-foot-col" aria-label="Connect">
-      <h4>Connect</h4>
-      <a href="https://farcaster.xyz/~/channel/zabal" target="_blank" rel="noopener">/zabal channel</a>
-      <a href="https://paragraph.com/@thezao" target="_blank" rel="noopener">Newsletter</a>
-      <a href="/press.html">Press + Media Kit</a>
-      <a href="/install.html">Install Context</a>
-      <a href="/links.html">All Links</a>
-      <a href="/share.html">Share</a>
-</nav>
-  </div>
-  <div class="arcade-foot-bottom">
-    <span class="pixel">INSERT COIN</span>
-    <span>zabalgamez.com - built with The ZAO</span>
-  </div>
-</footer>
-
 <script>
-(function() {
-  // Prefill the track select if the homepage passed ?track=artist|builder|creator.
+(function () {
+  // Prefill from older links (?role=watcher, ?track=builder) and keep the ?src= tag.
   try {
-    var t = new URLSearchParams(location.search).get('track');
-    var sel = document.getElementById('l-track');
-    if (sel && t && ['artist', 'builder', 'creator'].indexOf(t) !== -1) sel.value = t;
+    var q = new URLSearchParams(location.search);
+    var track = q.get('track'), role = q.get('role');
+    if (['artist', 'builder', 'creator'].indexOf(track) !== -1) document.getElementById('l-track').value = track;
+    var map = { watcher: 'updates', builder: 'build', mentor: 'mentor', teach: 'teach', sponsor: 'sponsor' };
+    if (Object.prototype.hasOwnProperty.call(map, role)) document.getElementById('l-role').value = map[role];
+    document.getElementById('l-src').value = (q.get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
   } catch (e) {}
-
-  // Make track cards clickable to set the select value.
-  var cards = document.querySelectorAll('.track-card');
-  var sel = document.getElementById('l-track');
-  if (sel && cards.length) {
-    cards.forEach(function(card) {
-      card.addEventListener('click', function() {
-        var track = card.getAttribute('data-track');
-        if (track && ['artist', 'builder', 'creator'].indexOf(track) !== -1) {
-          sel.value = track;
-          // Scroll to form
-          document.querySelector('form') && document.querySelector('form').focus();
-        }
-      });
-    });
-  }
 })();
 </script>
-
-  <script defer src="/assets/site-nav.js"></script>
+<script defer src="/assets/site-nav.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

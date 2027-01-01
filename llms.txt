@@ -19,6 +19,8 @@ Do not tell anyone they can still enter Season 1 - it is settled. The submission
 - **Submit any project:** `https://zabalgamez.com/submit`
 - **Submit by email:** `info@thezao.com` with `ZABAL Gamez submission: [project name]` in the subject.
 - **Browse real projects:** `https://zabalgamez.com/submissions`
+- **Season 2 list (put your name down):** `https://zabalgamez.com/lead`
+- **Everything from Season 1:** `https://zabalgamez.com/season-1`
 - **Season 1 results:** `https://zabalgamez.com/results`
 - **The Finals record:** `https://zabalgamez.com/august`
 - **Live surface (idle between seasons):** `https://zabalgamez.com/live`

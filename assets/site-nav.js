@@ -33,9 +33,9 @@
       + ''
       + '</div>'
       + '<nav class="arcade-foot-col" aria-label="Play"><h4>Play</h4>'
-      + '<a href="/">Home</a><a href="/info.html">All the Details</a><a href="/#schedule">Schedule</a><a href="/game">Arcade</a><a href="/quest">Season Run</a><a href="/live.html">Live - What\'s On Now</a></nav>'
-      + '<nav class="arcade-foot-col" aria-label="Season"><h4>Season</h4>'
-      + '<a href="/results">Season 1 Results</a><a href="/august">The Finals</a><a href="/submissions">This Season\'s Builds</a><a href="/leaderboard">Standings</a><a href="/finals">Finals Spec</a></nav>'
+      + '<a href="/">Home</a><a href="/lead">Ready for Season 2</a><a href="/game">Arcade</a></nav>'
+      + '<nav class="arcade-foot-col" aria-label="Season 1"><h4>Season 1</h4>'
+      + '<a href="/season-1">Everything</a><a href="/results">Results</a><a href="/august">The Finals</a><a href="/submissions">Projects</a><a href="/leaderboard">Who Entered</a></nav>'
       + '<nav class="arcade-foot-col" aria-label="Data"><h4>Data</h4>'
       + '<a href="/recordings.html">Recordings</a><a href="/streams.html">Streams</a><a href="/recaps.html">Session Recaps</a><a href="/changelog.html">Changelog</a></nav>'
       + '<nav class="arcade-foot-col" aria-label="Connect"><h4>Connect</h4>'
@@ -45,24 +45,43 @@
     document.body.appendChild(foot);
   }
 
+  // Season 1 pages were written while the season was running, so many still read as if it is.
+  // Rather than rewrite the record, say what it is at the top and point to both seasons.
+  // An allow-list on purpose: a page built for Season 2 must never pick this up by default.
+  var SEASON_1 = ['about', 'august', 'board', 'bounties', 'build-days', 'build-ideas', 'builder', 'clips',
+    'dream-leads', 'farcaster-batches', 'finals', 'finals/live', 'grants', 'info', 'leaderboard', 'live',
+    'mindful', 'playbook', 'pops', 'projects', 'recaps', 'recordings', 'results', 'spaces', 'speakers',
+    'streams', 'submissions', 'today', 'wins'];
+  var slug = location.pathname.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '');
+  if (nav && !document.querySelector('.season-note')
+      && (SEASON_1.indexOf(slug) !== -1 || slug.indexOf('recordings/') === 0)) {
+    var note = document.createElement('p');
+    note.className = 'season-note';
+    note.innerHTML = 'Season 1 is done. This page is part of its record. '
+      + '<a href="/season-1">Everything from Season 1</a> <a href="/lead">Ready for Season 2?</a>';
+    nav.parentNode.insertBefore(note, nav.nextSibling);
+  }
+
   if (!menu || !nav || document.querySelector('.site-menu-btn')) return;
 
-  // Lean season directory: the core loop up top, everything else reachable via /links
-  // (the full page index) and contextual buttons on the related pages.
-  // Season 1 is in its final week - the ballot closes Sunday, August 16, and six finalists
-  // present at the end of the month. The nav is cut to what actually matters right now:
-  // the standings, the ballot that decides them, and the archive. Every other page is
-  // still live and still reachable from /links - it is just not competing for attention.
+  // Two seasons, one menu: Season 2 is the sign-up, Season 1 is the record. Every other page
+  // is still live and reachable from /season-1 and /links.
   var GROUPS = [
-    ['Right now', [
-      ['Who is showing up', '/leaderboard'],
-      ['Recordings', '/recordings']
+    ['Season 2', [
+      ["I'm ready", '/lead'],
+      ['Newsletter', 'https://paragraph.com/@thezao']
+    ]],
+    ['Season 1', [
+      ['Everything', '/season-1'],
+      ['Results', '/results'],
+      ['Recordings', '/recordings'],
+      ['Projects', '/submissions'],
+      ['The Finals', '/august']
     ]],
     ['Connect', [
       ['Home', '/'],
       ['/zabal channel', 'https://farcaster.xyz/~/channel/zabal'],
-      ['Newsletter', 'https://paragraph.com/@thezao'],
-      ['All links (full index)', '/links.html']
+      ['All links (full index)', '/links']
     ]]
   ];
 
@@ -97,13 +116,13 @@
   btn.textContent = 'Menu';
   menu.insertBefore(btn, menu.firstChild);
 
-  // Mobile keeps one compact row: brand, the primary conversion action, and Menu.
+  // Mobile keeps one compact row: brand, the Season 2 sign-up, and Menu.
   // The page-specific links remain available in the directory panel.
   var quickSubmit = document.createElement('a');
   quickSubmit.className = 'site-submit-link';
-  quickSubmit.href = '/submit';
-  quickSubmit.textContent = 'Submit';
-  if (here === '/submit') quickSubmit.setAttribute('aria-current', 'page');
+  quickSubmit.href = '/lead';
+  quickSubmit.textContent = 'Season 2';
+  if (here === '/lead') quickSubmit.setAttribute('aria-current', 'page');
   menu.insertBefore(quickSubmit, btn);
 
   var panel = document.createElement('div');

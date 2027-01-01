@@ -104,6 +104,56 @@
       "source": "/vote.html",
       "destination": "/leaderboard",
       "permanent": false
+    },
+    {
+      "source": "/start",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/start.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/invite",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/invite.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/content",
+      "destination": "/season-1",
+      "permanent": false
+    },
+    {
+      "source": "/content.html",
+      "destination": "/season-1",
+      "permanent": false
+    },
+    {
+      "source": "/quest",
+      "destination": "/season-1",
+      "permanent": false
+    },
+    {
+      "source": "/quest.html",
+      "destination": "/season-1",
+      "permanent": false
+    },
+    {
+      "source": "/daily",
+      "destination": "/season-1",
+      "permanent": false
+    },
+    {
+      "source": "/daily.html",
+      "destination": "/season-1",
+      "permanent": false
     }
   ],
   "headers": [
