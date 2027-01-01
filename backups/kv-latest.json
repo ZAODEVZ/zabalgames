@@ -1,5 +1,5 @@
 {
- "count": 69,
+ "count": 71,
  "data": {
   "qv:tally:artist": [
    "19",
@@ -108,14 +108,14 @@
    "[\"Earnwithalee7890/x402-conduit\"]"
   ],
   "zabal:builds:track": [
-   "BrandonDucar/proof-drop-zabal",
-   "builder",
-   "Earnwithalee7890/x402-conduit",
-   "builder",
    "ZAODEVZ/zabalgames",
    "builder",
    "bankrdex/HOODIE",
-   "artist"
+   "artist",
+   "BrandonDucar/proof-drop-zabal",
+   "builder",
+   "Earnwithalee7890/x402-conduit",
+   "builder"
   ],
   "zabal:commentlikes:v1:recordings/9": [
    "mqdz6tcg-f5k",
@@ -143,11 +143,11 @@
    "{\"id\":\"ghostmintops:poidh\",\"source\":\"poidh\",\"builder\":{\"handle\":\"ghostmintops\",\"fid\":1477142},\"project\":\"poidh\",\"url\":\"https://poidh.xyz/base/bounty/1249\",\"repo\":null,\"note\":\"I just submitted a claim on @zaal's poidh bounty ZABAL Gamez Open Pot \ud83d\udcf8\",\"castHash\":\"0x9bf70d9f586f054198468ce9244dc72bad636e56\",\"ts\":1782958724567}"
   ],
   "zabal:intake:poidh:seen": [
-   "0x9bf70d9f586f054198468ce9244dc72bad636e56",
    "0xdd5926067007d112f02d9e767e7f05c27eb0956c",
    "0x1f02ece4180c862776f9783ebb9a77440fd36c26",
    "0x699e2ec92b0f93b6b7cd1b9f18612a82424ea011",
-   "0x96ae587b13bce348baba32cdd171b378ce102c60"
+   "0x96ae587b13bce348baba32cdd171b378ce102c60",
+   "0x9bf70d9f586f054198468ce9244dc72bad636e56"
   ],
   "zabal:live:notif-seq": 17,
   "zabal:scores:v1": [
@@ -1347,6 +1347,62 @@
    "ts": 1798722668612,
    "updatedTs": 1798722668612
   },
+  "zabal:sub:v1:43": {
+   "answer": "We built a browser tool to help osu! players compare community-made skins. Filter by game mode, creator or style, compare interface previews side by side and follow the original release links. This is an independent directory. The designs belong to their respective creators.",
+   "attachments": [],
+   "consent": true,
+   "email": null,
+   "fid": null,
+   "fields": {
+    "builderName": "osu! Skins Team",
+    "demoUrl": "https://osuskins.org/",
+    "description": "We built a browser tool to help osu! players compare community-made skins. Filter by game mode, creator or style, compare interface previews side by side and follow the original release links. This is an independent directory. The designs belong to their respective creators.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "osu! Skins",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "builder"
+   },
+   "handle": null,
+   "id": "43",
+   "kind": "project",
+   "pfp": null,
+   "project": "osu! Skins",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798724444511,
+   "updatedTs": 1798724444511
+  },
+  "zabal:sub:v1:44": {
+   "answer": "travelmapanimation.com hosts RouteReel with tools for flight paths, road trips, GPX tracks, green screen overlays and Timeline.json videos, all free in the browser.",
+   "attachments": [],
+   "consent": true,
+   "email": null,
+   "fid": null,
+   "fields": {
+    "builderName": "",
+    "demoUrl": "https://travelmapanimation.com/",
+    "description": "travelmapanimation.com hosts RouteReel with tools for flight paths, road trips, GPX tracks, green screen overlays and Timeline.json videos, all free in the browser.",
+    "helpWanted": "",
+    "mediaUrl": "",
+    "project": "travelmapanimation.com",
+    "repoUrl": "",
+    "stage": "ready",
+    "track": "creator"
+   },
+   "handle": null,
+   "id": "44",
+   "kind": "project",
+   "pfp": null,
+   "project": "travelmapanimation.com",
+   "promptId": "project",
+   "source": "web",
+   "status": "approved",
+   "ts": 1798803948211,
+   "updatedTs": 1798803948211
+  },
   "zabal:sub:v1:5": {
    "answer": "[QA TEST - please delete] A short pixel-art animation loop made for the ZABAL Gamez test pass, checking the submit flow end to end. EDITED via Test 5 status page.",
    "attachments": [],
@@ -1560,7 +1616,11 @@
    "41",
    "1798720179333",
    "42",
-   "1798722668612"
+   "1798722668612",
+   "43",
+   "1798724444511",
+   "44",
+   "1798803948211"
   ],
   "zabal:subs:byhandle:breadcoop": [
    "13"
@@ -1578,54 +1638,56 @@
    "17"
   ],
   "zabal:subs:bystatus:approved": [
-   "12",
-   "35",
-   "38",
-   "8",
-   "42",
+   "6",
+   "14",
    "20",
+   "31",
+   "17",
    "23",
-   "33",
-   "36",
-   "40",
-   "21",
-   "22",
-   "24",
    "28",
    "30",
-   "34",
+   "38",
+   "12",
+   "13",
+   "21",
+   "5",
+   "8",
+   "10",
+   "15",
+   "22",
+   "25",
+   "35",
+   "40",
+   "9",
    "11",
+   "26",
+   "32",
+   "36",
+   "7",
+   "24",
+   "43",
+   "44",
+   "27",
    "29",
-   "31",
+   "37",
    "39",
    "19",
-   "37",
+   "33",
+   "34",
    "41",
-   "5",
-   "9",
-   "25",
-   "26",
-   "14",
-   "15",
-   "27",
-   "32",
-   "10",
-   "13",
-   "17",
-   "6",
-   "7"
+   "42"
   ],
   "zabal:subs:bystatus:draft": [
+   "16",
    "18",
-   "3",
-   "16"
+   "3"
   ],
   "zabal:subs:bystatus:pending": [
    "1",
    "2",
    "4"
   ],
-  "zabal:subs:counter": 42,
+  "zabal:subs:counter": 44,
   "zabal:subs:drafts": [
    "3",
    "1784862501183",
@@ -1718,25 +1780,28 @@
    "41",
    "1798720179333",
    "42",
-   "1798722668612"
+   "1798722668612",
+   "43",
+   "1798724444511",
+   "44",
+   "1798803948211"
   ]
  },
- "generated": "2026-12-31T13:13:45.175Z",
+ "generated": "2027-01-01T13:45:20.710Z",
  "ok": true,
  "prefix": null,
  "redacted": {
   "emails_redacted": 28,
-  "fields_stripped": 165,
+  "fields_stripped": 173,
   "keys_dropped": {
    ":voters:": 1,
    "qv:ballots:": 3,
-   "rl:": 2,
    "zabal:builds:fid": 1,
    "zabal:game:addr": 1,
    "zabal:joins": 1,
    "zg:bonfire:": 1
   },
-  "keys_kept": 69,
+  "keys_kept": 71,
   "note": "This repository is public. Per-voter ballots, auth tokens/nonces, wallets and entrant email addresses are removed before commit. For a complete restore use GET /api/export with the admin key.",
   "referrals_stripped": 0,
   "wallets_masked": 5
