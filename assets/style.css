@@ -804,3 +804,7 @@ body > * { position: relative; z-index: 1; }
 .prize-floor { background: var(--surface); border: 1px dashed var(--border-hover); border-radius: var(--radius); padding: 1.25rem; text-align: center; }
 .prize-floor strong { color: var(--text); font-family: 'Syne', sans-serif; font-weight: 700; }
 .prize-floor small { color: var(--text-muted); font-size: 0.85rem; display: block; margin-top: 0.3rem; }
+
+/* Season 1 note under the nav - added by assets/site-nav.js on Season 1 pages */
+.season-note { margin: 0; padding: 0.7rem 1.2rem; text-align: center; font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); background: var(--surface); border-bottom: 1px solid var(--border); }
+.season-note a { color: var(--gold); margin-left: 0.5rem; white-space: nowrap; }

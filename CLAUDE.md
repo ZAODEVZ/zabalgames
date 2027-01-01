@@ -56,7 +56,7 @@ one obligation: the pitch card on `/recordings` tells entrants up front that the
 on their work are public and written before the cut.** Keep that sentence if you rewrite the
 copy - consent to public feedback is only informed if it comes before the pitch. The repo is written so it can sit untouched until then.
 
-The site is a multi-surface Mini App - 66 top-level pages + 36 recording pages + the game
+The site is a multi-surface Mini App - 67 top-level pages + 36 recording pages + the game
 pages, 46 edge endpoints. Snapshot:
 - Rebrand to ZABAL Gamez + zabalgamez.com is complete and deployed.
 - Mini App manifest (`.well-known/farcaster.json`) is **self-hosted and signed** for
@@ -70,11 +70,17 @@ pages, 46 edge endpoints. Snapshot:
   pin always describes a block someone actually signed. `validate.mjs` also fails any
   `vercel.json` rewrite or redirect whose source would shadow `/.well-known/farcaster.json` -
   a catch-all like `/(.*)` or `/:path*` silently unregisters the Mini App.
-- Homepage: validated positioning, "What you walk away with", FAQ, 3-tracks block,
-  the three champions, the season in numbers, the workshop library (reads
-  `data/workshop-leads.json`) with per-track filter, and a phase-aware clock that returns
-  "Season 1 complete" past the season end. The recruitment funnel (how-it-works, why-join,
-  track picker, join buttons) was removed 2026-09-04 - the front door shows the result now.
+- **Homepage is the Season 2 front door (2027-01-01, Zaal's call):** "Season 2 is coming. Who's
+  ready?", one action (`/lead`), the newsletter, and a short "Season 1 is done" block. It states
+  no dates, format, theme or mentors - keep it that way until Zaal sets them.
+- **`/season-1` is the one home for Season 1** - champions, numbers, and links to every record
+  page. Point Season 1 links there, not at `/`.
+- **`/lead` is the Season 2 list** (Formspree, `form_source=zabal-gamez-season-2-ready`, optional
+  `?src=` tag from social posts). It replaced the Season 1 "Join Now" form.
+- `assets/site-nav.js` adds a "Season 1 is done" note to the pages in its `SEASON_1` list. It is an
+  allow-list so a Season 2 page never picks it up by default.
+- `/start`, `/invite`, `/content`, `/quest` and `/daily` were Season 1 join-now pages. They redirect
+  (see `vercel.json`); the files are kept.
 - In-feed share/embed image is the arcade card `assets/embed-card-gamez.png` (3:2).
 - Activity backend is LIVE (`/api/activity` returns `configured:true`).
 - **Recordings/content system is live:** `/recordings` archive, `/recaps`, `/speakers`,
@@ -146,11 +152,9 @@ Static HTML + inline `<style>`/scripts per page, shared helpers in `assets/*.js`
 functions in `api/`. 60+ pages; not all listed here - this is the load-bearing set.
 
 **Core public pages**
-- `index.html` - homepage (join button + track chips, join counter, workshop schedule
-  render + filter, top-CTA cast, phase-aware countdown).
-- `lead.html` - workshop-lead page: Formspree form. It has **no** Cal.com embed and no
-  `CAL_LINK` variable (measured 2026-09-07); the only Cal embed on the site is in
-  `info.html`. `CAL_LINK` survives only in `docs/archive/cal-luma-workflow.md`.
+- `index.html` - homepage, the Season 2 front door.
+- `season-1.html` - the Season 1 hub.
+- `lead.html` - the Season 2 list: Formspree form.
 - `info.html` - all-the-details; mentor Formspree form; Cal iframe. Points to the live
   submission system (`/submit`, `/submissions`); the old client-side Supabase form +
   gallery were removed (no external CDN, no placeholder keys).
@@ -515,7 +519,7 @@ nobody had measured them; they are now answered. Three need a decision from Zaal
    to `/_vercel/insights/view` returns 200. A project with Analytics disabled does
    neither. Six public pages were carrying no tag at all (`august.html` - the canonical
    Finals page - plus `guest`, `links`, `media`, `status`, `wins`); all six were tagged
-   on 2026-09-07. Coverage is 65/66 top-level pages; `referrers.html` is a redirect stub
+   on 2026-09-07. Coverage is 66/67 top-level pages; `referrers.html` is a redirect stub
    and correctly has none.
 5. **NEEDS ZAAL (dashboard) - Cal.com.** Two booking pages are live and both still accept
    bookings for a finished season: `cal.com/zabal-gamez/workshop-session` (the one the

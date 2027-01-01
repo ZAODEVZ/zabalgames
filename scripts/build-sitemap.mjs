@@ -24,6 +24,7 @@ const write = process.argv.includes('--write');
 const EXCLUDE = new Set([
   'status', 'review', // internal ops dashboard, not public content
   'mentor', // parked 2026-09-13 until Season 2: the page carries noindex, and submitting it here would ask crawlers to index exactly what noindex tells them to drop
+  'start', 'invite', 'content', 'quest', 'daily', // Season 1 join-now pages, redirected 2027-01-01 (see vercel.json)
   'leaderboard', 'referrers' // dead redirect stubs since the web-standalone cleanup (d867c85) - real content moved to /game and /play?ref=
 ]);
 
