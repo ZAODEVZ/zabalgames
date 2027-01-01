@@ -142,15 +142,25 @@
   if (src) document.getElementById('ready-cta').href = '/lead?src=' + src;
 
   var SITE = 'https://zabalgamez.com';
-  var TEXT = "ZABAL Gamez Season 2 is coming and I'm ready. Who else is in?";
+  // The Farcaster button posts the full announcement. Its link card goes straight to the
+  // sign-up, tagged so the form shows it came from a cast. X keeps one short line.
+  var SHARE = {
+    farcaster: {
+      url: SITE + '/lead?src=farcaster',
+      text: "ZABAL Gamez Season 1 is done. Congrats again to our three champions: n3m, ghostmintops and uniquebeing404.\n\n"
+        + "Season 2 is coming.\n\n"
+        + "If you want to make something, teach a session or mentor, put your name down. Who's ready?"
+    },
+    x: { url: SITE, text: "ZABAL Gamez Season 2 is coming and I'm ready. Who else is in?" }
+  };
   document.querySelectorAll('.share-line [data-platform]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var p = b.getAttribute('data-platform');
-      if (window.ZABAL && window.ZABAL.share) { window.ZABAL.share({ platform: p, text: TEXT, url: SITE, target: 'season-2-ready' }); return; }
+      var p = b.getAttribute('data-platform'), S = SHARE[p];
+      if (window.ZABAL && window.ZABAL.share) { window.ZABAL.share({ platform: p, text: S.text, url: S.url, target: 'season-2-ready' }); return; }
       // miniapp.js did not load: open the plain compose page instead.
       window.open(p === 'x'
-        ? 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(TEXT + ' via @bettercallzaal ' + SITE)
-        : 'https://farcaster.xyz/~/compose?text=' + encodeURIComponent(TEXT + ' @zaal') + '&embeds%5B%5D=' + encodeURIComponent(SITE) + '&channelKey=zabal', '_blank', 'noopener');
+        ? 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(S.text + ' via @bettercallzaal ' + S.url)
+        : 'https://farcaster.xyz/~/compose?text=' + encodeURIComponent(S.text + ' @zaal') + '&embeds%5B%5D=' + encodeURIComponent(S.url) + '&channelKey=zabal', '_blank', 'noopener');
     });
   });
 })();
